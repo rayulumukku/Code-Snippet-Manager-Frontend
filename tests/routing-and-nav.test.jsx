@@ -168,7 +168,7 @@ describe('Routing and Navigation Test Suite', () => {
 
       expect(screen.getAllByText('404').length).toBeGreaterThanOrEqual(1);
       expect(screen.getByText('Page not found')).toBeInTheDocument();
-      expect(screen.getByText(/Looks like this snippet escaped into the void/i)).toBeInTheDocument();
+      expect(screen.getByText(/This route does not exist or may have moved/i)).toBeInTheDocument();
 
       const homeLink = screen.getByRole('link', { name: /Back to home/i });
       expect(homeLink).toBeInTheDocument();

@@ -107,7 +107,7 @@ const TagInput = ({ tags = [], onChange, placeholder = 'Add tags (press Enter or
 
   return (
     <div ref={wrapperRef} className="relative w-full">
-      <div className="flex flex-wrap items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-custom-dark-border bg-white dark:bg-custom-dark-surface focus-within:ring-2 focus-within:ring-custom-orangered/40 focus-within:border-custom-orangered transition-all duration-200 min-h-[46px]">
+      <div className="flex flex-wrap items-center gap-2 p-2.5 rounded-lg border border-black/[0.1] dark:border-white/[0.12] bg-white dark:bg-[#0a0a0a] focus-within:ring-2 focus-within:ring-[#7E3BED]/40 dark:focus-within:ring-[#C6FF34]/40 focus-within:border-[#7E3BED] dark:focus-within:border-[#C6FF34] transition-[border-color,box-shadow] duration-150 min-h-[44px]">
         {tags.map((tag) => (
           <TagChip key={tag} tag={tag} onRemove={() => removeTag(tag)} size="md" />
         ))}
@@ -132,8 +132,8 @@ const TagInput = ({ tags = [], onChange, placeholder = 'Add tags (press Enter or
             }}
             onKeyDown={handleKeyDown}
             onFocus={() => inputValue.trim() && suggestions.length > 0 && setShowSuggestions(true)}
-            placeholder={tags.length === 0 ? placeholder : 'Add more...'}
-            className="flex-1 min-w-[140px] bg-transparent border-0 outline-none text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:ring-0 p-0"
+            placeholder={tags.length === 0 ? placeholder : 'Add more'}
+            className="flex-1 min-w-[140px] bg-transparent border-0 outline-none text-sm text-black dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:ring-0 p-0"
           />
         )}
       </div>
@@ -141,34 +141,34 @@ const TagInput = ({ tags = [], onChange, placeholder = 'Add tags (press Enter or
       {/* Counter & Warning */}
       <div className="flex items-center justify-between mt-1.5 px-1 text-xs">
         {errorMsg ? (
-          <span className="text-red-500 font-medium animate-fade-in">{errorMsg}</span>
+          <span className="text-[#dc2626] dark:text-[#e5484d] font-medium animate-fade-in">{errorMsg}</span>
         ) : (
-          <span className="text-slate-400 dark:text-slate-500">Press Enter or comma to add</span>
+          <span className="text-zinc-500 dark:text-zinc-400">Press Enter or comma to add</span>
         )}
-        <span className={`font-mono ${tags.length >= MAX_TAGS ? 'text-amber-500 font-semibold' : 'text-slate-400 dark:text-slate-500'}`}>
+        <span className={`font-mono tabular-nums ${tags.length >= MAX_TAGS ? 'text-[#7E3BED] dark:text-[#C6FF34] font-medium' : 'text-zinc-500 dark:text-zinc-400'}`}>
           {tags.length}/{MAX_TAGS} tags
         </span>
       </div>
 
       {/* Autocomplete Dropdown */}
       {showSuggestions && suggestions.length > 0 && (
-        <ul className="absolute z-20 w-full mt-1.5 py-1 bg-white dark:bg-custom-dark-card border border-slate-200 dark:border-custom-dark-border rounded-xl shadow-xl overflow-hidden animate-fade-in">
+        <ul className="absolute z-20 w-full mt-1.5 py-1 bg-white dark:bg-[#0f0f10] border border-black/[0.08] dark:border-white/[0.12] rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.08)] dark:shadow-none overflow-hidden animate-fade-in">
           {suggestions.map((item, idx) => (
             <li
               key={item.tag}
               onClick={() => addTag(item.tag)}
               onMouseEnter={() => setActiveIndex(idx)}
-              className={`flex items-center justify-between px-3.5 py-2 text-sm cursor-pointer transition-colors ${
+              className={`flex items-center justify-between px-3.5 py-2 text-sm cursor-pointer transition-colors duration-150 ${
                 idx === activeIndex
-                  ? 'bg-orange-50 dark:bg-orange-950/40 text-custom-orangered font-medium'
-                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-custom-dark-surface'
+                  ? 'bg-[#7E3BED]/10 dark:bg-[#C6FF34]/15 text-[#7E3BED] dark:text-[#C6FF34] font-medium'
+                  : 'text-zinc-700 dark:text-zinc-300 hover:bg-[#f4f4f5] dark:hover:bg-[#141415]'
               }`}
             >
               <span className="flex items-center gap-1.5">
-                <span className="text-slate-400">#</span>
+                <span className="text-zinc-400">#</span>
                 {item.tag}
               </span>
-              <span className="text-xs text-slate-400 font-mono">{item.count} snippets</span>
+              <span className="text-xs text-zinc-500 dark:text-zinc-400 font-mono tabular-nums">{item.count} snippets</span>
             </li>
           ))}
         </ul>

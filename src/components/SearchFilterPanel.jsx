@@ -36,18 +36,18 @@ const SearchFilterPanel = ({
   const hasActiveFilters = Boolean(language || dateRange || author || (sort && sort !== 'relevance'));
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-5 bg-slate-50 dark:bg-custom-dark-surface/50 border border-slate-200 dark:border-custom-dark-border rounded-2xl shadow-inner text-sm animate-fade-in">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-5 bg-[#fafafa] dark:bg-[#0a0a0a] border border-black/[0.08] dark:border-white/[0.1] rounded-xl text-sm animate-fade-in">
       {/* Sort By */}
       <div>
-        <label htmlFor="search-sort" className="block font-semibold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1.5 text-xs">
-          <FiSliders className="w-3.5 h-3.5 text-custom-orangered" />
-          Sort By
+        <label htmlFor="search-sort" className="font-medium text-zinc-700 dark:text-zinc-300 mb-1.5 flex items-center gap-1.5 text-xs">
+          <FiSliders className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
+          Sort by
         </label>
         <select
           id="search-sort"
           value={sort}
           onChange={(e) => onSortChange(e.target.value)}
-          className="w-full px-3 py-2 bg-white dark:bg-custom-dark-card border border-slate-200 dark:border-custom-dark-border rounded-xl text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-custom-orangered/40"
+          className="w-full px-3 py-2 bg-white dark:bg-[#0f0f10] border border-black/[0.1] dark:border-white/[0.12] rounded-lg text-black dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E3BED]/40 dark:focus-visible:ring-[#C6FF34]/40 text-sm"
         >
           {SORT_OPTIONS.map((o) => (
             <option key={o.value} value={o.value}>
@@ -59,15 +59,15 @@ const SearchFilterPanel = ({
 
       {/* Language */}
       <div>
-        <label htmlFor="search-language" className="block font-semibold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1.5 text-xs">
-          <FiCode className="w-3.5 h-3.5 text-custom-orangered" />
+        <label htmlFor="search-language" className="font-medium text-zinc-700 dark:text-zinc-300 mb-1.5 flex items-center gap-1.5 text-xs">
+          <FiCode className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
           Language
         </label>
         <select
           id="search-language"
           value={language}
           onChange={(e) => onLanguageChange(e.target.value)}
-          className="w-full px-3 py-2 bg-white dark:bg-custom-dark-card border border-slate-200 dark:border-custom-dark-border rounded-xl text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-custom-orangered/40 capitalize"
+          className="w-full px-3 py-2 bg-white dark:bg-[#0f0f10] border border-black/[0.1] dark:border-white/[0.12] rounded-lg text-black dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E3BED]/40 dark:focus-visible:ring-[#C6FF34]/40 text-sm capitalize"
         >
           <option value="">All Languages</option>
           {LANGUAGES.map((lang) => (
@@ -80,15 +80,15 @@ const SearchFilterPanel = ({
 
       {/* Date Range */}
       <div>
-        <label htmlFor="search-date" className="block font-semibold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1.5 text-xs">
-          <FiCalendar className="w-3.5 h-3.5 text-custom-orangered" />
+        <label htmlFor="search-date" className="font-medium text-zinc-700 dark:text-zinc-300 mb-1.5 flex items-center gap-1.5 text-xs">
+          <FiCalendar className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
           Timeframe
         </label>
         <select
           id="search-date"
           value={dateRange}
           onChange={(e) => onDateRangeChange(e.target.value)}
-          className="w-full px-3 py-2 bg-white dark:bg-custom-dark-card border border-slate-200 dark:border-custom-dark-border rounded-xl text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-custom-orangered/40"
+          className="w-full px-3 py-2 bg-white dark:bg-[#0f0f10] border border-black/[0.1] dark:border-white/[0.12] rounded-lg text-black dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E3BED]/40 dark:focus-visible:ring-[#C6FF34]/40 text-sm"
         >
           {DATE_OPTIONS.map((o) => (
             <option key={o.value} value={o.value}>
@@ -100,16 +100,16 @@ const SearchFilterPanel = ({
 
       {/* Author Input */}
       <div>
-        <div className="flex items-center justify-between mb-1">
-          <label htmlFor="search-author" className="font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5 text-xs">
-            <FiUser className="w-3.5 h-3.5 text-custom-orangered" />
+        <div className="flex items-center justify-between mb-1.5">
+          <label htmlFor="search-author" className="font-medium text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5 text-xs">
+            <FiUser className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
             Author
           </label>
           {hasActiveFilters && (
             <button
               type="button"
               onClick={onClearAll}
-              className="text-[11px] text-custom-orangered hover:underline font-medium flex items-center gap-0.5"
+              className="text-xs text-[#7E3BED] dark:text-[#C6FF34] hover:underline font-medium flex items-center gap-0.5"
             >
               <FiX className="w-3 h-3" /> Reset
             </button>
@@ -121,7 +121,7 @@ const SearchFilterPanel = ({
           value={author}
           onChange={(e) => onAuthorChange(e.target.value)}
           placeholder="Filter by username"
-          className="w-full px-3 py-2 bg-white dark:bg-custom-dark-card border border-slate-200 dark:border-custom-dark-border rounded-xl text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-custom-orangered/40 text-sm"
+          className="w-full px-3 py-2 bg-white dark:bg-[#0f0f10] border border-black/[0.1] dark:border-white/[0.12] rounded-lg text-black dark:text-white placeholder-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E3BED]/40 dark:focus-visible:ring-[#C6FF34]/40 text-sm"
         />
       </div>
     </div>

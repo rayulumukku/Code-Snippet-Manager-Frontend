@@ -132,36 +132,32 @@ const Home = () => {
   return (
     <div className="min-h-screen">
       {/* Hero */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-orange-50 via-white to-red-50 dark:from-custom-dark-surface dark:via-custom-dark-bg dark:to-custom-dark-surface border-b border-slate-200 dark:border-custom-dark-border">
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute -top-32 -right-32 w-80 h-80 bg-gradient-to-br from-orange-400/15 to-red-400/10 rounded-full blur-3xl" />
-          <div className="absolute -bottom-20 -left-20 w-60 h-60 bg-gradient-to-tr from-orange-300/10 to-red-300/15 rounded-full blur-3xl" />
-        </div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div className="relative bg-white dark:bg-black border-b border-black/[0.08] dark:border-white/[0.1]">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           <div className="max-w-2xl animate-fade-in-up">
-            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white mb-4 leading-tight">
-              Find, save and share<br />
-              <span className="gradient-text">your best code</span>
+            <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.025em] text-black dark:text-white mb-4 leading-[1.08]">
+              Store, benchmark and share<br />
+              <span className="text-[#7E3BED] dark:text-[#C6FF34]">reusable code snippets</span>
             </h1>
-            <p className="text-slate-600 dark:text-slate-300 text-lg mb-8 leading-relaxed">
-              A curated collection of reusable code snippets. Organize into collections, fork others' work, and share with the community.
+            <p className="text-zinc-600 dark:text-zinc-300 text-base sm:text-lg mb-6 max-w-xl leading-relaxed">
+              A focused code library for developers and students. Organize collections, run active-recall quizzes, and export code anywhere.
             </p>
             <div className="flex flex-wrap gap-3">
               {user ? (
-                <Link to="/create" className="btn-primary">
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                <Link to="/create" className="btn-primary px-5 py-2.5 text-sm">
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
                     <line x1={12} y1={5} x2={12} y2={19} /><line x1={5} y1={12} x2={19} y2={12} />
                   </svg>
                   Create snippet
                 </Link>
               ) : (
-                <Link to="/register" className="btn-primary">Get started free</Link>
+                <Link to="/register" className="btn-primary px-5 py-2.5 text-sm">Get started</Link>
               )}
-              <Link to="/search" className="btn-secondary">
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <Link to="/search" className="btn-secondary px-5 py-2.5 text-sm">
+                <svg className="w-4 h-4 text-zinc-500 dark:text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
                   <circle cx={11} cy={11} r={7} /><line x1={21} y1={21} x2={16.65} y2={16.65} />
                 </svg>
-                Browse all
+                Browse library
               </Link>
             </div>
           </div>
@@ -175,38 +171,38 @@ const Home = () => {
 
         {/* Tabs + Sort controls */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-          <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-custom-dark-surface rounded-xl w-fit">
+          <div className="flex items-center gap-1 p-1 bg-[#f4f4f5] dark:bg-[#0f0f10] border border-black/[0.08] dark:border-white/[0.1] rounded-lg w-fit">
             <button
               onClick={() => { setActiveTab('all'); setFilters(f => ({ ...f, page: 1 })); }}
-              className={`px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 ${
+              className={`px-3.5 py-1.5 text-sm font-medium rounded-md transition-colors duration-150 ${
                 activeTab === 'all'
-                  ? 'bg-white dark:bg-custom-dark-card text-slate-900 dark:text-white shadow-sm'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
+                  ? 'bg-[#7E3BED] text-white dark:bg-[#C6FF34] dark:text-black'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
               }`}
             >
-              All Snippets
+              All snippets
             </button>
             {user && (
               <>
                 <button
                   onClick={() => { setActiveTab('mine'); setFilters(f => ({ ...f, page: 1 })); }}
-                  className={`px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 ${
+                  className={`px-3.5 py-1.5 text-sm font-medium rounded-md transition-colors duration-150 ${
                     activeTab === 'mine'
-                      ? 'bg-white dark:bg-custom-dark-card text-slate-900 dark:text-white shadow-sm'
-                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
+                      ? 'bg-[#7E3BED] text-white dark:bg-[#C6FF34] dark:text-black'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
                   }`}
                 >
-                  My Snippets
+                  My snippets
                 </button>
                 <button
                   onClick={() => { setActiveTab('favorites'); setFilters(f => ({ ...f, page: 1 })); }}
-                  className={`px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 flex items-center gap-1.5 ${
+                  className={`px-3.5 py-1.5 text-sm font-medium rounded-md transition-colors duration-150 flex items-center gap-1.5 ${
                     activeTab === 'favorites'
-                      ? 'bg-white dark:bg-custom-dark-card text-slate-900 dark:text-white shadow-sm'
-                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
+                      ? 'bg-[#7E3BED] text-white dark:bg-[#C6FF34] dark:text-black'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
                   }`}
                 >
-                  <FiBookmark className="w-3.5 h-3.5 text-amber-500" />
+                  <FiBookmark className="w-3.5 h-3.5" />
                   Favorites
                 </button>
               </>
@@ -215,12 +211,12 @@ const Home = () => {
 
           {/* Sort dropdown */}
           <div className="flex items-center gap-2">
-            <label htmlFor="sort-select" className="text-sm text-slate-500 dark:text-slate-400 whitespace-nowrap">Sort by</label>
+            <label htmlFor="sort-select" className="text-xs font-medium text-zinc-500 dark:text-zinc-400 whitespace-nowrap">Sort by</label>
             <select
               id="sort-select"
               value={filters.sort}
               onChange={(e) => setFilters(f => ({ ...f, sort: e.target.value, page: 1 }))}
-              className="text-sm px-3 py-2 rounded-lg border border-slate-200 dark:border-custom-dark-border bg-white dark:bg-custom-dark-surface text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-custom-orangered/40"
+              className="text-sm px-3 py-1.5 rounded-lg border border-black/[0.1] dark:border-white/[0.12] bg-white dark:bg-[#0a0a0a] text-black dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E3BED]/40 dark:focus-visible:ring-[#C6FF34]/40"
             >
               {SORT_OPTIONS.map(o => (
                 <option key={o.value} value={o.value}>{o.label}</option>
@@ -234,7 +230,7 @@ const Home = () => {
           selectedTags={filters.tags ? filters.tags.split(',').map(t => t.trim()).filter(Boolean) : []}
           onTagToggle={handleTagToggle}
           onClearAll={handleClearTags}
-          className="mb-6 p-4 bg-white dark:bg-custom-dark-card border border-slate-200 dark:border-custom-dark-border rounded-2xl shadow-sm"
+          className="mb-6 p-4 bg-white dark:bg-[#0f0f10] border border-black/[0.08] dark:border-white/[0.1] rounded-xl"
         />
 
         {/* Language filters */}
@@ -242,10 +238,10 @@ const Home = () => {
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => handleLanguageFilter('')}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all duration-150 ${
+              className={`px-3 py-1.5 rounded-md text-xs font-medium border transition-colors duration-150 ${
                 filters.language === ''
-                  ? 'bg-custom-orangered text-white border-transparent shadow-sm shadow-orange-500/30'
-                  : 'border-slate-200 dark:border-custom-dark-border text-slate-600 dark:text-slate-300 hover:border-custom-orangered/50'
+                  ? 'bg-[#7E3BED] text-white border-[#7E3BED] dark:bg-[#C6FF34] dark:text-black dark:border-[#C6FF34]'
+                  : 'border-black/[0.1] dark:border-white/[0.1] bg-white dark:bg-[#0a0a0a] text-zinc-700 dark:text-zinc-300 hover:border-black/[0.25] dark:hover:border-white/[0.25]'
               }`}
             >
               All
@@ -254,10 +250,10 @@ const Home = () => {
               <button
                 key={lang}
                 onClick={() => handleLanguageFilter(lang)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold capitalize border transition-all duration-150 ${
+                className={`px-3 py-1.5 rounded-md text-xs font-medium capitalize border transition-colors duration-150 ${
                   filters.language === lang
-                    ? 'bg-custom-orangered text-white border-transparent shadow-sm shadow-orange-500/30'
-                    : 'border-slate-200 dark:border-custom-dark-border text-slate-600 dark:text-slate-300 hover:border-custom-orangered/50'
+                    ? 'bg-[#7E3BED] text-white border-[#7E3BED] dark:bg-[#C6FF34] dark:text-black dark:border-[#C6FF34]'
+                    : 'border-black/[0.1] dark:border-white/[0.1] bg-white dark:bg-[#0a0a0a] text-zinc-700 dark:text-zinc-300 hover:border-black/[0.25] dark:hover:border-white/[0.25]'
                 }`}
               >
                 {lang}
@@ -268,44 +264,44 @@ const Home = () => {
 
         {/* Snippet grid or Guest Callout */}
         {!user && (activeTab === 'mine' || activeTab === 'favorites') ? (
-          <div className="text-center py-16 px-4 bg-white dark:bg-custom-dark-card border border-slate-200 dark:border-custom-dark-border rounded-3xl animate-fade-in shadow-sm max-w-lg mx-auto">
-            <div className="w-14 h-14 rounded-2xl bg-orange-50 dark:bg-orange-950/30 text-custom-orangered flex items-center justify-center mx-auto mb-4">
-              <FiBookmark className="w-7 h-7" />
+          <div className="text-center py-14 px-6 bg-white dark:bg-[#0f0f10] border border-black/[0.08] dark:border-white/[0.1] rounded-2xl animate-fade-in max-w-lg mx-auto">
+            <div className="w-12 h-12 rounded-xl bg-[#C6FF34] text-black dark:bg-[#7E3BED] dark:text-white flex items-center justify-center mx-auto mb-4">
+              <FiBookmark className="w-5 h-5" />
             </div>
-            <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2">
+            <h3 className="text-lg font-medium text-black dark:text-white mb-2">
               {activeTab === 'mine' ? 'Sign in to view your snippets' : 'Sign in to view your favorites'}
             </h3>
-            <p className="text-slate-500 dark:text-slate-400 mb-6 text-sm leading-relaxed">
+            <p className="text-zinc-600 dark:text-zinc-400 mb-6 text-sm leading-relaxed">
               {activeTab === 'mine'
                 ? 'Create an account or sign in to save, organize, and manage your personal code snippets.'
-                : 'Save and bookmark snippets across the platform to access them anytime in your favorites list.'}
+                : 'Bookmark snippets across the library to access them anytime in your favorites list.'}
             </p>
             <div className="flex items-center justify-center gap-3">
-              <Link to="/login" className="btn-primary px-5 py-2.5 text-sm">
-                Sign In
+              <Link to="/login" className="btn-primary px-4 py-2 text-sm">
+                Sign in
               </Link>
-              <Link to="/register" className="btn-secondary px-5 py-2.5 text-sm">
-                Create Account
+              <Link to="/register" className="btn-secondary px-4 py-2 text-sm">
+                Create account
               </Link>
             </div>
           </div>
         ) : loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">
             {Array.from({ length: 8 }).map((_, i) => (
-              <div key={i} className="h-64 rounded-xl border border-slate-200 dark:border-custom-dark-border bg-slate-100 dark:bg-custom-dark-surface animate-pulse" />
+              <div key={i} className="h-64 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#f4f4f5] dark:bg-[#0f0f10]" />
             ))}
           </div>
         ) : snippets.length === 0 ? (
-          <div className="text-center py-20 animate-fade-in">
-            <div className="flex justify-center text-slate-300 dark:text-slate-600 mb-4">
-              <FiSearch className="text-6xl" />
+          <div className="text-center py-16 animate-fade-in">
+            <div className="flex justify-center text-zinc-400 dark:text-zinc-600 mb-4">
+              <FiSearch className="w-10 h-10" strokeWidth={1.5} />
             </div>
-            <h3 className="text-xl font-semibold text-slate-700 dark:text-slate-300 mb-2">No snippets found</h3>
-            <p className="text-slate-500 dark:text-slate-400 mb-6">
+            <h3 className="text-lg font-medium text-black dark:text-white mb-2">No snippets found</h3>
+            <p className="text-zinc-500 dark:text-zinc-400 mb-6 text-sm">
               {activeTab === 'mine' ? "You haven't created any snippets yet." : 'Try adjusting your filters.'}
             </p>
             {activeTab === 'mine' && (
-              <Link to="/create" className="btn-primary">Create your first snippet</Link>
+              <Link to="/create" className="btn-primary">Create snippet</Link>
             )}
           </div>
         ) : (

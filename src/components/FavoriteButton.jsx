@@ -90,23 +90,23 @@ const FavoriteButton = ({
       type="button"
       onClick={handleToggle}
       disabled={loading}
-      className={`inline-flex items-center font-medium rounded-xl transition-all duration-150 ${
+      className={`inline-flex items-center font-medium rounded-md transition-colors duration-150 ${
         buttonPadding[size] || buttonPadding.md
       } ${
         isFavorited
-          ? 'bg-amber-50 dark:bg-amber-950/30 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-900/40 shadow-sm scale-[1.02]'
-          : 'text-slate-500 dark:text-slate-400 hover:text-amber-500 hover:bg-slate-100 dark:hover:bg-custom-dark-surface'
+          ? 'bg-[#C6FF34]/30 text-black border border-[#b0e628] dark:bg-[#7E3BED]/25 dark:text-[#C6FF34] dark:border-[#7E3BED]/60'
+          : 'text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white hover:bg-[#f4f4f5] dark:hover:bg-[#1a1a1a]'
       } ${className}`}
       title={isFavorited ? 'Remove from Favorites' : 'Add to Favorites'}
       aria-label={isFavorited ? 'Remove from Favorites' : 'Add to Favorites'}
     >
       <FiBookmark
-        className={`${iconSizes[size] || iconSizes.md} transition-transform duration-200 ${
-          isFavorited ? 'fill-current scale-110' : ''
+        className={`${iconSizes[size] || iconSizes.md} ${
+          isFavorited ? 'fill-current' : ''
         }`}
       />
       {showCount && (
-        <span className="font-mono">{favoriteCount > 0 ? favoriteCount : ''}</span>
+        <span className="font-mono tabular-nums">{favoriteCount > 0 ? favoriteCount : ''}</span>
       )}
     </button>
   );

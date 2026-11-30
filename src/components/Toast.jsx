@@ -24,22 +24,22 @@ const icons = {
 };
 
 const styles = {
-  success: 'bg-emerald-600 text-white',
-  error: 'bg-red-600 text-white',
-  info: 'bg-sky-600 text-white',
-  warning: 'bg-amber-500 text-white',
+  success: 'bg-white dark:bg-[#0f0f10] text-black dark:text-white border border-black/[0.08] dark:border-white/[0.12] [&>span:first-child]:text-[#16a34a] dark:[&>span:first-child]:text-[#4cc38a]',
+  error: 'bg-white dark:bg-[#0f0f10] text-black dark:text-white border border-red-200 dark:border-red-900/50 [&>span:first-child]:text-[#dc2626] dark:[&>span:first-child]:text-[#e5484d]',
+  info: 'bg-white dark:bg-[#0f0f10] text-black dark:text-white border border-black/[0.08] dark:border-white/[0.12] [&>span:first-child]:text-[#7E3BED] dark:[&>span:first-child]:text-[#C6FF34]',
+  warning: 'bg-white dark:bg-[#0f0f10] text-black dark:text-white border border-black/[0.1] dark:border-white/[0.12] [&>span:first-child]:text-[#7E3BED] dark:[&>span:first-child]:text-[#C6FF34]',
 };
 
 const ToastItem = ({ toast, onRemove }) => (
   <div
-    className={`flex items-center gap-3 px-4 py-3 rounded-xl shadow-2xl min-w-[260px] max-w-sm animate-toast-slide cursor-pointer ${styles[toast.type]}`}
+    className={`flex items-center gap-3 px-4 py-3 rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.08)] dark:shadow-none min-w-[260px] max-w-sm animate-toast-slide cursor-pointer ${styles[toast.type]}`}
     onClick={() => onRemove(toast.id)}
     role="alert"
   >
     <span className="shrink-0">{icons[toast.type]}</span>
     <span className="text-sm font-medium flex-1">{toast.message}</span>
-    <button className="shrink-0 opacity-70 hover:opacity-100 transition-opacity ml-1">
-      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <button className="shrink-0 text-zinc-400 hover:text-black dark:hover:text-white transition-colors duration-150 ml-1">
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
       </svg>
     </button>

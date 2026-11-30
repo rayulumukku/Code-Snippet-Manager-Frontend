@@ -5,72 +5,71 @@
 @layer base {
   body {
     font-family: 'Inter', sans-serif;
-    @apply min-h-screen bg-white text-slate-900 dark:bg-custom-dark-bg dark:text-custom-dark-text antialiased;
+    @apply min-h-screen bg-white text-black dark:bg-black dark:text-white antialiased;
   }
 
-  h1 { font-family: 'League Spartan', sans-serif; }
-  h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+  h1 { font-family: 'League Spartan', sans-serif; @apply text-black dark:text-white; }
+  h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; @apply text-black dark:text-white; }
   p, span, li, input, textarea, select { font-family: 'Inter', sans-serif; }
   button, a, nav, .btn { font-family: 'Montserrat', sans-serif; }
   label, .caption, .badge { font-family: 'Space Grotesk', sans-serif; }
   code, pre, .font-mono { font-family: 'Fira Code', monospace !important; }
 
-  ::selection { @apply bg-orange-200/60 text-slate-900; }
+  ::selection { @apply bg-custom-lime text-black dark:bg-custom-purple dark:text-white; }
 
   /* Custom scrollbar */
   ::-webkit-scrollbar { width: 6px; height: 6px; }
   ::-webkit-scrollbar-track { @apply bg-transparent; }
-  ::-webkit-scrollbar-thumb { @apply bg-slate-300 dark:bg-slate-700 rounded-full; }
-  ::-webkit-scrollbar-thumb:hover { @apply bg-slate-400 dark:bg-slate-600; }
+  ::-webkit-scrollbar-thumb { @apply bg-custom-light-border dark:bg-custom-dark-border rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-custom-purple dark:bg-custom-lime; }
 }
 
 @layer utilities {
   .glass {
-    @apply bg-white/80 dark:bg-custom-dark-card/80 backdrop-blur-md border border-white/20 dark:border-custom-dark-border;
+    @apply bg-white/95 dark:bg-black/95 backdrop-blur-md border border-black/[0.08] dark:border-white/[0.1];
   }
   .glass-strong {
-    @apply bg-white/90 dark:bg-custom-dark-surface/90 backdrop-blur-xl border border-white/30 dark:border-custom-dark-border;
+    @apply bg-white/95 dark:bg-[#0a0a0a]/95 backdrop-blur-xl border border-black/[0.08] dark:border-white/[0.1];
   }
   .gradient-text {
-    @apply bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent;
+    @apply text-[#7E3BED] dark:text-[#C6FF34];
   }
   .gradient-bg {
-    background: linear-gradient(135deg, #ff4500 0%, #ff6b35 50%, #ff8c00 100%);
+    @apply bg-[#7E3BED] text-white dark:bg-[#C6FF34] dark:text-black;
   }
   .card-hover {
-    @apply transition-all duration-200 hover:-translate-y-1 hover:shadow-lg dark:hover:shadow-black/40;
+    @apply transition-[border-color,background-color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-black/[0.18] dark:hover:border-white/[0.2] hover:shadow-[0_4px_16px_rgba(0,0,0,0.05)] dark:hover:shadow-none;
   }
   .input-style {
-    @apply w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-custom-dark-border
-           bg-white dark:bg-custom-dark-surface text-slate-900 dark:text-custom-dark-text
-           placeholder-slate-400 dark:placeholder-slate-500
-           focus:outline-none focus:ring-2 focus:ring-custom-orangered/50 focus:border-custom-orangered
-           transition-all duration-200;
+    @apply w-full px-3.5 py-2.5 rounded-lg border border-black/[0.1] dark:border-white/[0.12]
+           bg-white dark:bg-[#0a0a0a] text-black dark:text-white
+           placeholder-zinc-400 dark:placeholder-zinc-500
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E3BED]/40 dark:focus-visible:ring-[#C6FF34]/40 focus-visible:border-[#7E3BED] dark:focus-visible:border-[#C6FF34]
+           transition-[border-color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)];
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl
-           bg-gradient-to-r from-orange-500 to-red-500 text-white font-semibold
-           hover:from-orange-600 hover:to-red-600 active:scale-95
-           shadow-md hover:shadow-orange-500/30
-           transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg
+           bg-[#7E3BED] hover:bg-[#6a2cd4] text-white dark:bg-[#C6FF34] dark:hover:bg-[#b5ed26] dark:text-black font-medium active:scale-[0.98]
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E3BED]/50 dark:focus-visible:ring-[#C6FF34]/50
+           transition-[background-color,transform,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] disabled:opacity-50 disabled:cursor-not-allowed;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl
-           border border-slate-200 dark:border-custom-dark-border
-           text-slate-700 dark:text-slate-200
-           hover:bg-slate-50 dark:hover:bg-custom-dark-surface active:scale-95
-           transition-all duration-200;
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg
+           border border-black/[0.1] dark:border-white/[0.12]
+           text-black dark:text-white font-medium
+           bg-white dark:bg-[#0a0a0a]
+           hover:bg-[#f4f4f5] dark:hover:bg-[#161618] active:scale-[0.98]
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E3BED]/40 dark:focus-visible:ring-[#C6FF34]/40
+           transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)];
   }
   .tag-badge {
-    @apply px-2.5 py-1 text-xs font-medium rounded-full
-           bg-slate-100 dark:bg-custom-dark-surface
-           text-slate-600 dark:text-slate-300
-           border border-slate-200 dark:border-custom-dark-border;
+    @apply px-2 py-0.5 text-xs font-normal rounded-md
+           bg-[#f4f4f5] dark:bg-[#141415]
+           text-zinc-700 dark:text-zinc-300
+           border border-black/[0.08] dark:border-white/[0.08];
   }
   .lang-badge {
-    @apply px-3 py-1 text-xs font-semibold rounded-full capitalize
-           bg-gradient-to-r from-orange-50 to-red-50 dark:from-orange-900/20 dark:to-red-900/20
-           text-orange-700 dark:text-orange-300
-           border border-orange-200 dark:border-orange-800/40;
+    @apply text-xs font-mono font-medium capitalize
+           text-zinc-600 dark:text-zinc-400;
   }
 }

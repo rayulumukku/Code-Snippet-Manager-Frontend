@@ -7,6 +7,7 @@ const StructuredData = () => {
         "@id": "https://rayulumukku.com/projects/code-snippet-manager/#application",
         "name": "Code Snippet Manager",
         "url": "https://rayulumukku.com/projects/code-snippet-manager/",
+        "image": "https://rayulumukku.com/projects/code-snippet-manager/og-image.png",
         "description": "A web-based code snippet manager for storing, organizing, searching, editing, and managing reusable code snippets.",
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "Code Snippet Manager",

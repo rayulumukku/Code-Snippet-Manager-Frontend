@@ -34,13 +34,13 @@ const TagChip = ({
     }
   };
 
-  const baseStyle = `inline-flex items-center font-medium rounded-full transition-all duration-150 select-none ${sizeStyles[size] || sizeStyles.sm}`;
+  const baseStyle = `inline-flex items-center font-normal rounded-md transition-colors duration-150 select-none ${sizeStyles[size] || sizeStyles.sm}`;
 
   const colorStyle = selected
-    ? 'gradient-bg text-white shadow-sm ring-2 ring-custom-orangered/40'
+    ? 'bg-[#7E3BED] text-white dark:bg-[#C6FF34] dark:text-black border border-[#7E3BED] dark:border-[#C6FF34] font-medium'
     : isClickable
-    ? 'bg-orange-50 dark:bg-orange-950/20 text-orange-700 dark:text-orange-300 border border-orange-200/80 dark:border-orange-800/40 hover:bg-orange-100 dark:hover:bg-orange-900/40 hover:border-orange-300 dark:hover:border-orange-700 hover:scale-[1.02]'
-    : 'bg-slate-100 dark:bg-custom-dark-surface text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-custom-dark-border';
+    ? 'bg-[#f4f4f5] dark:bg-[#141415] text-zinc-800 dark:text-zinc-200 border border-black/[0.08] dark:border-white/[0.1] hover:border-[#7E3BED] hover:text-[#7E3BED] dark:hover:border-[#C6FF34] dark:hover:text-[#C6FF34]'
+    : 'bg-[#f4f4f5] dark:bg-[#141415] text-zinc-800 dark:text-zinc-200 border border-black/[0.08] dark:border-white/[0.1]';
 
   return (
     <span
@@ -63,10 +63,10 @@ const TagChip = ({
 
       {count !== undefined && (
         <span
-          className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full ${
+          className={`text-[11px] font-mono tabular-nums px-1 rounded ${
             selected
-              ? 'bg-white/20 text-white'
-              : 'bg-orange-200/60 dark:bg-orange-900/60 text-orange-800 dark:text-orange-200'
+              ? 'bg-black/15 text-white dark:text-black'
+              : 'text-zinc-500 dark:text-zinc-400'
           }`}
         >
           {count}

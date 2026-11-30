@@ -59,19 +59,19 @@ const ShareEmbedModal = ({ isOpen, onClose, snippet }) => {
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-900/60 backdrop-blur-md animate-fade-in">
-      <div className="relative w-full max-w-xl bg-white dark:bg-custom-dark-card border border-slate-200 dark:border-custom-dark-border rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-scale-up">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-xs animate-fade-in">
+      <div className="relative w-full max-w-xl bg-white dark:bg-[#0f0f10] border border-black/[0.08] dark:border-white/[0.12] rounded-2xl shadow-[0_8px_24px_rgba(0,0,0,0.12)] dark:shadow-none overflow-hidden flex flex-col max-h-[90vh] animate-scale-up">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-custom-dark-border bg-slate-50/50 dark:bg-custom-dark-surface/50">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-orange-500/10 text-custom-orangered flex items-center justify-center border border-orange-500/20">
-              <FiShare2 className="w-5 h-5" />
+        <div className="flex items-center justify-between px-6 py-4 border-b border-black/[0.08] dark:border-white/[0.08] bg-[#fafafa] dark:bg-[#0a0a0a]">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-[#C6FF34] text-black dark:bg-[#7E3BED] dark:text-white flex items-center justify-center">
+              <FiShare2 className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white leading-tight">
-                Share & Embed Snippet
+              <h2 className="text-base font-medium text-black dark:text-white leading-tight">
+                Share &amp; embed snippet
               </h2>
-              <p className="text-xs text-slate-400 dark:text-slate-500">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
                 Generate embed codes, links, or CLI streams
               </p>
             </div>
@@ -79,15 +79,15 @@ const ShareEmbedModal = ({ isOpen, onClose, snippet }) => {
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-custom-dark-surface text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
+            className="p-1.5 rounded-lg hover:bg-[#f4f4f5] dark:hover:bg-[#1a1a1a] text-zinc-400 hover:text-black dark:hover:text-white transition-colors duration-150"
           >
-            <FiX className="w-5 h-5" />
+            <FiX className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Tab Controls: Segmented pill style (no one-sided borders) */}
+        {/* Tab Controls */}
         <div className="px-6 pt-4 pb-2">
-          <div className="flex items-center p-1.5 bg-slate-100 dark:bg-custom-dark-surface rounded-2xl gap-1.5 overflow-x-auto scrollbar-none border border-slate-200/80 dark:border-custom-dark-border/80">
+          <div className="flex items-center p-1 bg-[#f4f4f5] dark:bg-[#0a0a0a] rounded-xl gap-1 overflow-x-auto scrollbar-none border border-black/[0.08] dark:border-white/[0.08]">
             {TABS.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -95,10 +95,10 @@ const ShareEmbedModal = ({ isOpen, onClose, snippet }) => {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl transition-all whitespace-nowrap ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-colors duration-150 whitespace-nowrap ${
                     isActive
-                      ? 'bg-white dark:bg-custom-dark-card text-custom-orangered font-bold shadow-xs border border-slate-200/60 dark:border-custom-dark-border/60'
-                      : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+                      ? 'bg-[#7E3BED] text-white dark:bg-[#C6FF34] dark:text-black'
+                      : 'text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-white'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -114,20 +114,20 @@ const ShareEmbedModal = ({ isOpen, onClose, snippet }) => {
           {activeTab === 'link' && (
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
-                  Direct Snippet URL
+                <label className="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1.5">
+                  Direct snippet URL
                 </label>
                 <div className="flex gap-2">
                   <input
                     type="text"
                     readOnly
                     value={currentUrl}
-                    className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-custom-dark-border bg-slate-50 dark:bg-custom-dark-surface text-slate-700 dark:text-slate-300 font-mono text-xs outline-none select-all"
+                    className="flex-1 px-3.5 py-2 rounded-lg border border-black/[0.1] dark:border-white/[0.12] bg-[#fafafa] dark:bg-[#0a0a0a] text-zinc-800 dark:text-zinc-200 font-mono text-xs outline-none select-all"
                   />
                   <button
                     type="button"
                     onClick={() => copyToClipboard(currentUrl, 'url')}
-                    className="btn-primary py-2 px-4 rounded-xl text-xs shrink-0"
+                    className="btn-primary py-2 px-4 rounded-lg text-xs shrink-0"
                   >
                     {copiedKey === 'url' ? <FiCheck className="w-4 h-4" /> : <FiCopy className="w-4 h-4" />}
                   </button>
@@ -138,9 +138,9 @@ const ShareEmbedModal = ({ isOpen, onClose, snippet }) => {
                 <button
                   type="button"
                   onClick={handleNativeShare}
-                  className="w-full btn-secondary py-2.5 text-xs rounded-xl flex items-center justify-center gap-2"
+                  className="w-full btn-secondary py-2 text-xs rounded-lg flex items-center justify-center gap-2"
                 >
-                  <FiShare2 className="w-4 h-4 text-custom-orangered" /> Share via System Dialog
+                  <FiShare2 className="w-4 h-4 text-zinc-500" /> Share via system dialog
                 </button>
               )}
             </div>
@@ -148,19 +148,19 @@ const ShareEmbedModal = ({ isOpen, onClose, snippet }) => {
 
           {activeTab === 'embed' && (
             <div className="space-y-3">
-              <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400">
-                Responsive Responsive iframe Embed
+              <label className="block text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                Responsive iframe embed
               </label>
               <textarea
                 rows={5}
                 readOnly
                 value={iframeCode}
-                className="w-full p-3 rounded-2xl border border-slate-200 dark:border-custom-dark-border bg-slate-50 dark:bg-custom-dark-surface text-slate-700 dark:text-slate-300 font-mono text-xs outline-none select-all"
+                className="w-full p-3.5 rounded-xl border border-black/[0.1] dark:border-white/[0.12] bg-[#fafafa] dark:bg-[#0a0a0a] text-zinc-800 dark:text-zinc-200 font-mono text-xs outline-none select-all"
               />
               <button
                 type="button"
                 onClick={() => copyToClipboard(iframeCode, 'embed')}
-                className="btn-primary w-full py-2.5 text-xs rounded-xl flex items-center justify-center gap-1.5"
+                className="btn-primary w-full py-2 text-xs rounded-lg flex items-center justify-center gap-1.5"
               >
                 {copiedKey === 'embed' ? <FiCheck className="w-4 h-4" /> : <FiCopy className="w-4 h-4" />}
                 Copy iframe Embed Code
@@ -170,19 +170,19 @@ const ShareEmbedModal = ({ isOpen, onClose, snippet }) => {
 
           {activeTab === 'markdown' && (
             <div className="space-y-3">
-              <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400">
-                GitHub README & Docs Badge
+              <label className="block text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                GitHub README &amp; docs badge
               </label>
               <textarea
                 rows={3}
                 readOnly
                 value={markdownBadge}
-                className="w-full p-3 rounded-2xl border border-slate-200 dark:border-custom-dark-border bg-slate-50 dark:bg-custom-dark-surface text-slate-700 dark:text-slate-300 font-mono text-xs outline-none select-all"
+                className="w-full p-3.5 rounded-xl border border-black/[0.1] dark:border-white/[0.12] bg-[#fafafa] dark:bg-[#0a0a0a] text-zinc-800 dark:text-zinc-200 font-mono text-xs outline-none select-all"
               />
               <button
                 type="button"
                 onClick={() => copyToClipboard(markdownBadge, 'markdown')}
-                className="btn-primary w-full py-2.5 text-xs rounded-xl flex items-center justify-center gap-1.5"
+                className="btn-primary w-full py-2 text-xs rounded-lg flex items-center justify-center gap-1.5"
               >
                 {copiedKey === 'markdown' ? <FiCheck className="w-4 h-4" /> : <FiCopy className="w-4 h-4" />}
                 Copy Markdown Badge
@@ -192,7 +192,7 @@ const ShareEmbedModal = ({ isOpen, onClose, snippet }) => {
 
           {activeTab === 'raw' && (
             <div className="space-y-3">
-              <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <label className="block text-xs font-medium text-zinc-500 dark:text-zinc-400">
                 Terminal / Bash One-Liner
               </label>
               <div className="flex gap-2">
@@ -200,29 +200,29 @@ const ShareEmbedModal = ({ isOpen, onClose, snippet }) => {
                   type="text"
                   readOnly
                   value={curlCommand}
-                  className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-custom-dark-border bg-slate-900 text-emerald-400 font-mono text-xs outline-none select-all"
+                  className="flex-1 px-3.5 py-2 rounded-lg border border-black/[0.1] dark:border-white/[0.12] bg-[#0a0a0a] text-[#C6FF34] font-mono text-xs outline-none select-all"
                 />
                 <button
                   type="button"
                   onClick={() => copyToClipboard(curlCommand, 'curl')}
-                  className="btn-primary py-2 px-4 rounded-xl text-xs shrink-0"
+                  className="btn-primary py-2 px-4 rounded-lg text-xs shrink-0"
                 >
                   {copiedKey === 'curl' ? <FiCheck className="w-4 h-4" /> : <FiCopy className="w-4 h-4" />}
                 </button>
               </div>
-              <p className="text-[11px] text-slate-400 dark:text-slate-500">
-                Streams raw code in plaintext directly to stdout. Pipe into node or python: <code>curl -sL "{rawApiUrl}" | node</code>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                Streams raw code in plaintext directly to stdout. Pipe into node or python: <code className="text-black dark:text-white">curl -sL &quot;{rawApiUrl}&quot; | node</code>
               </p>
             </div>
           )}
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-slate-100 dark:border-custom-dark-border bg-slate-50/50 dark:bg-custom-dark-surface/50 flex justify-end">
+        <div className="px-6 py-3.5 border-t border-black/[0.08] dark:border-white/[0.08] bg-[#fafafa] dark:bg-[#0a0a0a] flex justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="btn-secondary text-xs py-2 px-4 rounded-xl"
+            className="btn-secondary text-xs py-2 px-4 rounded-lg"
           >
             Done
           </button>

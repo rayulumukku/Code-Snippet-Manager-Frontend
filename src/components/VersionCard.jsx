@@ -10,63 +10,63 @@ const VersionCard = ({
 }) => {
   return (
     <div
-      className={`p-4 rounded-2xl border transition-all duration-200 ${
+      className={`p-4 rounded-xl border transition-colors duration-150 ${
         isComparing
-          ? 'bg-orange-50/80 dark:bg-orange-950/30 border-custom-orangered shadow-md'
-          : 'bg-white dark:bg-custom-dark-card border-slate-200 dark:border-custom-dark-border/80 hover:border-slate-300 dark:hover:border-slate-700 shadow-sm'
+          ? 'bg-[#fafafa] dark:bg-[#141415] border-[#7E3BED] dark:border-[#C6FF34]'
+          : 'bg-white dark:bg-[#0a0a0a] border-black/[0.08] dark:border-white/[0.1] hover:border-black/[0.2] dark:hover:border-white/[0.2]'
       }`}
     >
       <div className="flex items-start justify-between gap-2 mb-2">
         <div className="flex items-center gap-2">
-          <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-slate-100 dark:bg-custom-dark-surface text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-custom-dark-border">
+          <span className="px-2 py-0.5 rounded-md text-xs font-mono tabular-nums font-medium bg-[#f4f4f5] dark:bg-[#141415] text-black dark:text-white border border-black/[0.08] dark:border-white/[0.08]">
             v{version.versionNumber}
           </span>
           {isCurrent && (
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400">
+            <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-100/80 dark:bg-emerald-950/40 text-[#16a34a] dark:text-[#4cc38a]">
               Active
             </span>
           )}
           {version.isRestorePoint && (
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 flex items-center gap-1">
-              <FiRotateCcw className="w-2.5 h-2.5" /> Restore Point
+            <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#C6FF34] text-black dark:bg-[#7E3BED] dark:text-white flex items-center gap-1">
+              <FiRotateCcw className="w-3 h-3" /> Restore point
             </span>
           )}
         </div>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => onSelectCompare(version)}
-            className={`px-2.5 py-1 rounded-xl text-xs font-medium transition-colors flex items-center gap-1 ${
+            className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors duration-150 flex items-center gap-1 ${
               isComparing
-                ? 'bg-custom-orangered text-white'
-                : 'bg-slate-100 dark:bg-custom-dark-surface text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-[#7E3BED] text-white dark:bg-[#C6FF34] dark:text-black'
+                : 'bg-[#f4f4f5] dark:bg-[#141415] text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white'
             }`}
           >
-            <FiEye className="w-3 h-3" /> {isComparing ? 'Comparing' : 'Compare'}
+            <FiEye className="w-3.5 h-3.5" /> {isComparing ? 'Comparing' : 'Compare'}
           </button>
           {isOwner && !isCurrent && (
             <button
               type="button"
               onClick={() => onRestore(version)}
-              className="px-2.5 py-1 rounded-xl text-xs font-semibold bg-amber-50 dark:bg-amber-950/30 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-900/40 hover:bg-amber-100 transition-colors flex items-center gap-1"
+              className="px-2.5 py-1 rounded-md text-xs font-medium border border-black/[0.1] dark:border-white/[0.1] bg-white dark:bg-[#0a0a0a] text-zinc-700 dark:text-zinc-300 hover:border-[#7E3BED] dark:hover:border-[#C6FF34] transition-colors duration-150 flex items-center gap-1"
             >
-              <FiRotateCcw className="w-3 h-3" /> Restore
+              <FiRotateCcw className="w-3.5 h-3.5" /> Restore
             </button>
           )}
         </div>
       </div>
 
-      <p className="text-xs font-medium text-slate-800 dark:text-slate-200 mb-2 truncate">
+      <p className="text-xs font-medium text-black dark:text-white mb-2 truncate">
         {version.changeSummary || version.title}
       </p>
 
-      <div className="flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500 pt-2 border-t border-slate-100 dark:border-custom-dark-border/60">
+      <div className="flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 pt-2 border-t border-black/[0.08] dark:border-white/[0.08]">
         <span className="flex items-center gap-1">
-          <FiGitCommit className="w-3 h-3 text-custom-orangered" />
+          <FiGitCommit className="w-3.5 h-3.5" />
           By {version.createdBy?.username || 'Author'}
         </span>
-        <span className="flex items-center gap-1 font-mono">
+        <span className="flex items-center gap-1 font-mono tabular-nums">
           <FiClock className="w-3 h-3" />
           {new Date(version.createdAt).toLocaleDateString()}
         </span>

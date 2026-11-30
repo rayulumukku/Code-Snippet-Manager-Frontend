@@ -12,14 +12,27 @@ export default {
         'custom-grey': '#808080',
         'custom-cement': '#c0c0c0',
         'custom-black': '#000000',
-        'custom-orangered': '#ff4500',
-        // Richer dark palette
-        'custom-dark-bg': '#0f0f11',
-        'custom-dark-surface': '#1a1a1f',
-        'custom-dark-card': '#21212a',
-        'custom-dark-border': '#2e2e3a',
-        'custom-dark-text': '#e2e2e8',
-        'custom-dark-muted': '#8888a0',
+        'custom-purple': '#7E3BED',
+        'custom-lime': '#C6FF34',
+        'custom-orangered': '#7E3BED',
+        'custom-red': '#7E3BED',
+        'custom-crimson': '#7E3BED',
+        // 60% Light Mode Background & Surfaces (White)
+        'custom-light-bg': '#ffffff',
+        'custom-light-surface': '#f5f5f7',
+        'custom-light-card': '#ffffff',
+        'custom-light-border': '#e4e4e7',
+        // 10% Light Mode Text & Contrast (Black)
+        'custom-text-main': '#000000',
+        'custom-text-muted': '#52525b',
+        // 60% Dark Mode Background & Surfaces (Black)
+        'custom-dark-bg': '#000000',
+        'custom-dark-surface': '#0a0a0a',
+        'custom-dark-card': '#111111',
+        'custom-dark-border': '#262626',
+        // 10% Dark Mode Text & Contrast (White)
+        'custom-dark-text': '#ffffff',
+        'custom-dark-muted': '#a1a1aa',
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
@@ -30,7 +43,7 @@ export default {
       },
       keyframes: {
         'fade-in-up': {
-          '0%': { opacity: '0', transform: 'translateY(16px)' },
+          '0%': { opacity: '0', transform: 'translateY(8px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         'fade-in': {
@@ -38,16 +51,12 @@ export default {
           '100%': { opacity: '1' },
         },
         'slide-in-right': {
-          '0%': { opacity: '0', transform: 'translateX(20px)' },
+          '0%': { opacity: '0', transform: 'translateX(12px)' },
           '100%': { opacity: '1', transform: 'translateX(0)' },
         },
         'scale-in': {
-          '0%': { opacity: '0', transform: 'scale(0.95)' },
+          '0%': { opacity: '0', transform: 'scale(0.97)' },
           '100%': { opacity: '1', transform: 'scale(1)' },
-        },
-        'glow-pulse': {
-          '0%, 100%': { boxShadow: '0 0 12px rgba(255,69,0,0.2)' },
-          '50%': { boxShadow: '0 0 24px rgba(255,69,0,0.5)' },
         },
         'toast-slide': {
           '0%': { opacity: '0', transform: 'translateX(100%)' },
@@ -58,19 +67,18 @@ export default {
           '100%': { opacity: '1', transform: 'translateX(0)' },
         },
         'scale-up': {
-          '0%': { opacity: '0', transform: 'scale(0.95)' },
+          '0%': { opacity: '0', transform: 'scale(0.97)' },
           '100%': { opacity: '1', transform: 'scale(1)' },
         },
       },
       animation: {
-        'fade-in-up': 'fade-in-up 0.4s ease-out forwards',
-        'fade-in': 'fade-in 0.3s ease-out forwards',
-        'slide-in-right': 'slide-in-right 0.3s ease-out forwards',
-        'slide-left': 'slide-left 0.3s ease-out forwards',
-        'scale-in': 'scale-in 0.2s ease-out forwards',
-        'scale-up': 'scale-up 0.2s ease-out forwards',
-        'glow-pulse': 'glow-pulse 2s ease-in-out infinite',
-        'toast-slide': 'toast-slide 0.35s ease-out forwards',
+        'fade-in-up': 'fade-in-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+        'fade-in': 'fade-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+        'slide-in-right': 'slide-in-right 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+        'slide-left': 'slide-left 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+        'scale-in': 'scale-in 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+        'scale-up': 'scale-up 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+        'toast-slide': 'toast-slide 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards',
       },
       backdropBlur: {
         xs: '2px',

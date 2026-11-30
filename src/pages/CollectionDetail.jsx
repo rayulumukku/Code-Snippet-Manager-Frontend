@@ -75,12 +75,12 @@ const CollectionDetail = () => {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
         {/* Header skeleton */}
-        <div className="bg-white dark:bg-custom-dark-card rounded-2xl p-6 mb-8 border border-slate-200 dark:border-custom-dark-border shadow-sm">
-          <div className="h-8 w-1/3 bg-slate-200 dark:bg-custom-dark-surface rounded-xl animate-pulse mb-3" />
-          <div className="h-4 w-2/3 bg-slate-100 dark:bg-custom-dark-surface/60 rounded-lg animate-pulse mb-4" />
+        <div className="bg-white dark:bg-[#0f0f10] rounded-2xl p-6 mb-8 border border-black/[0.08] dark:border-white/[0.1]">
+          <div className="h-8 w-1/3 bg-[#f4f4f5] dark:bg-white/[0.08] rounded-lg mb-3" />
+          <div className="h-4 w-2/3 bg-[#f4f4f5] dark:bg-white/[0.06] rounded-md mb-4" />
           <div className="flex gap-4">
-            <div className="h-4 w-24 bg-slate-100 dark:bg-custom-dark-surface/60 rounded animate-pulse" />
-            <div className="h-4 w-24 bg-slate-100 dark:bg-custom-dark-surface/60 rounded animate-pulse" />
+            <div className="h-4 w-24 bg-[#f4f4f5] dark:bg-white/[0.06] rounded-md" />
+            <div className="h-4 w-24 bg-[#f4f4f5] dark:bg-white/[0.06] rounded-md" />
           </div>
         </div>
 
@@ -89,7 +89,7 @@ const CollectionDetail = () => {
           {Array.from({ length: 6 }).map((_, i) => (
             <div
               key={i}
-              className="h-64 rounded-2xl border border-slate-200 dark:border-custom-dark-border bg-slate-100 dark:bg-custom-dark-surface animate-pulse"
+              className="h-64 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#f4f4f5] dark:bg-[#0f0f10]"
             />
           ))}
         </div>
@@ -100,10 +100,10 @@ const CollectionDetail = () => {
   if (error && !collection) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/40 text-red-700 dark:text-red-300 px-6 py-4 rounded-2xl flex items-center justify-between">
-          <span>{error}</span>
+        <div className="bg-red-50/70 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 text-[#dc2626] dark:text-[#e5484d] px-6 py-4 rounded-xl flex items-center justify-between">
+          <span className="text-sm">{error}</span>
           <Link to="/collections" className="btn-secondary text-xs">
-            Back to Collections
+            Back to collections
           </Link>
         </div>
       </div>
@@ -143,44 +143,44 @@ const CollectionDetail = () => {
       {/* Back button */}
       <Link
         to="/collections"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 mb-4 transition-colors"
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-white mb-4 transition-colors duration-150"
       >
-        <FiArrowLeft className="w-4 h-4" /> Back to Collections
+        <FiArrowLeft className="w-4 h-4" /> Back to collections
       </Link>
 
       {/* Collection Header card */}
-      <div className="bg-white dark:bg-custom-dark-card rounded-2xl shadow-sm p-6 mb-8 border border-slate-200 dark:border-custom-dark-border">
+      <div className="bg-white dark:bg-[#0f0f10] rounded-2xl p-6 mb-8 border border-black/[0.08] dark:border-white/[0.1]">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="flex-1">
-            <div className="flex items-center gap-2 mb-2">
-              <FiFolder className="w-6 h-6 text-custom-orangered shrink-0" />
-              <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100">
+            <div className="flex items-center gap-2.5 mb-2">
+              <FiFolder className="w-5 h-5 text-[#7E3BED] dark:text-[#C6FF34] shrink-0" />
+              <h1 className="text-2xl sm:text-3xl font-medium tracking-tight text-black dark:text-white">
                 {collection.name}
               </h1>
             </div>
             {collection.description && (
-              <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base mb-4 leading-relaxed">
+              <p className="text-zinc-600 dark:text-zinc-300 text-sm sm:text-base mb-4 leading-relaxed">
                 {collection.description}
               </p>
             )}
-            <div className="flex items-center text-xs sm:text-sm text-slate-500 dark:text-slate-400 flex-wrap gap-x-3 gap-y-1">
-              <span>By <strong className="text-slate-700 dark:text-slate-200">{collection.owner?.username || 'Unknown'}</strong></span>
-              <span>•</span>
-              <span>{validSnippets.length} {validSnippets.length === 1 ? 'snippet' : 'snippets'}</span>
+            <div className="flex items-center text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 flex-wrap gap-x-3 gap-y-1">
+              <span>By <span className="font-medium text-black dark:text-white">{collection.owner?.username || 'Unknown'}</span></span>
+              <span>·</span>
+              <span className="font-mono tabular-nums">{validSnippets.length} {validSnippets.length === 1 ? 'snippet' : 'snippets'}</span>
               {stats.totalViews > 0 && (
                 <>
-                  <span>•</span>
-                  <span className="inline-flex items-center gap-1">
-                    <FiEye className="w-4 h-4" />
+                  <span>·</span>
+                  <span className="inline-flex items-center gap-1 font-mono tabular-nums">
+                    <FiEye className="w-3.5 h-3.5" />
                     {stats.totalViews} views
                   </span>
                 </>
               )}
               {stats.totalForks > 0 && (
                 <>
-                  <span>•</span>
-                  <span className="inline-flex items-center gap-1">
-                    <FiGitBranch className="w-4 h-4" />
+                  <span>·</span>
+                  <span className="inline-flex items-center gap-1 font-mono tabular-nums">
+                    <FiGitBranch className="w-3.5 h-3.5" />
                     {stats.totalForks} forks
                   </span>
                 </>
@@ -188,15 +188,15 @@ const CollectionDetail = () => {
             </div>
 
             {Object.keys(stats.languages).length > 0 && (
-              <div className="mt-4 pt-3 border-t border-slate-100 dark:border-custom-dark-border/60">
-                <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">Languages:</div>
+              <div className="mt-4 pt-3 border-t border-black/[0.08] dark:border-white/[0.08]">
+                <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2">Languages</div>
                 <div className="flex flex-wrap gap-1.5">
                   {Object.entries(stats.languages)
                     .sort((a, b) => b[1] - a[1])
                     .map(([lang, count]) => (
                       <span
                         key={lang}
-                        className="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 dark:bg-custom-dark-surface text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-custom-dark-border capitalize"
+                        className="text-xs font-mono tabular-nums text-zinc-600 dark:text-zinc-400 capitalize"
                       >
                         {lang} ({count})
                       </span>
@@ -208,10 +208,10 @@ const CollectionDetail = () => {
 
           <div className="flex items-center gap-2 self-start shrink-0">
             <span
-              className={`px-3 py-1 text-xs font-semibold rounded-full ${
+              className={`px-2.5 py-1 text-xs font-medium rounded-md ${
                 collection.isPublic
-                  ? 'bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/40'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700'
+                  ? 'bg-emerald-50 dark:bg-emerald-950/30 text-[#16a34a] dark:text-[#4cc38a]'
+                  : 'bg-[#f4f4f5] dark:bg-[#141415] text-zinc-600 dark:text-zinc-400'
               }`}
             >
               {collection.isPublic ? 'Public' : 'Private'}
@@ -220,7 +220,7 @@ const CollectionDetail = () => {
               <button
                 type="button"
                 onClick={() => setShowDeleteModal(true)}
-                className="px-3.5 py-1.5 bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/40 rounded-xl hover:bg-red-100 dark:hover:bg-red-900/40 text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                className="px-3 py-1.5 bg-red-50/80 dark:bg-red-950/30 text-[#dc2626] dark:text-[#e5484d] border border-red-200 dark:border-red-900/50 rounded-lg hover:bg-red-100 dark:hover:bg-red-950/50 text-xs font-medium flex items-center gap-1.5 transition-colors duration-150"
               >
                 <FiTrash2 className="w-3.5 h-3.5" />
                 Delete
@@ -233,7 +233,7 @@ const CollectionDetail = () => {
       {/* Snippet Grid or Empty State */}
       {validSnippets.length > 0 ? (
         <div>
-          <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">
+          <h2 className="text-lg font-medium text-black dark:text-white mb-4 tabular-nums">
             Snippets ({validSnippets.length})
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">
@@ -242,16 +242,15 @@ const CollectionDetail = () => {
                 <div className="flex-1">
                   <SnippetCard snippet={snippet} />
                 </div>
-                {/* Non-overlapping clean action bar underneath card */}
                 {isOwner && (
                   <div className="mt-2 flex justify-end">
                     <button
                       type="button"
                       onClick={() => handleRemoveSnippet(snippet._id)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/20 hover:bg-red-100 dark:hover:bg-red-900/30 border border-red-200 dark:border-red-900/40 rounded-xl transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#dc2626] dark:text-[#e5484d] bg-red-50/80 dark:bg-red-950/20 hover:bg-red-100 dark:hover:bg-red-950/40 border border-red-200 dark:border-red-900/40 rounded-lg transition-colors duration-150"
                     >
                       <FiTrash2 className="w-3.5 h-3.5" />
-                      Remove from Collection
+                      Remove from collection
                     </button>
                   </div>
                 )}
@@ -260,16 +259,16 @@ const CollectionDetail = () => {
           </div>
         </div>
       ) : (
-        <div className="text-center py-16 bg-white dark:bg-custom-dark-card rounded-3xl shadow-sm border border-slate-200 dark:border-custom-dark-border">
+        <div className="text-center py-16 bg-white dark:bg-[#0f0f10] rounded-2xl border border-black/[0.08] dark:border-white/[0.1]">
           <div className="flex justify-center mb-4">
-            <FiFolder className="w-16 h-16 text-slate-300 dark:text-slate-600" />
+            <FiFolder className="w-10 h-10 text-zinc-300 dark:text-zinc-600" strokeWidth={1.5} />
           </div>
-          <p className="text-slate-800 dark:text-slate-200 font-semibold text-lg mb-1">This collection is empty</p>
-          <p className="text-slate-400 dark:text-slate-500 text-sm mb-6">
-            Add snippets to this collection from any snippet card to organize your code
+          <p className="text-black dark:text-white font-medium text-base mb-1">This collection is empty</p>
+          <p className="text-zinc-500 dark:text-zinc-400 text-sm mb-6">
+            Add snippets to this collection from any snippet card.
           </p>
           <Link to="/" className="btn-primary text-xs">
-            Browse Snippets
+            Browse snippets
           </Link>
         </div>
       )}
@@ -277,29 +276,29 @@ const CollectionDetail = () => {
       {/* Delete Collection In-App Modal */}
       {showDeleteModal && (
         <div
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fade-in"
+          className="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center z-50 p-4 animate-fade-in"
           onClick={() => setShowDeleteModal(false)}
         >
           <div
-            className="bg-white dark:bg-custom-dark-card border border-slate-200 dark:border-custom-dark-border rounded-3xl p-6 max-w-md w-full shadow-2xl"
+            className="bg-white dark:bg-[#0f0f10] border border-black/[0.08] dark:border-white/[0.12] rounded-2xl p-6 max-w-md w-full shadow-[0_8px_24px_rgba(0,0,0,0.12)] dark:shadow-none animate-scale-in"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center gap-3 mb-4 text-red-600 dark:text-red-400">
-              <div className="w-10 h-10 rounded-2xl bg-red-50 dark:bg-red-950/30 flex items-center justify-center shrink-0">
+            <div className="flex items-center gap-3 mb-4 text-[#dc2626] dark:text-[#e5484d]">
+              <div className="w-10 h-10 rounded-xl bg-red-50/80 dark:bg-red-950/30 flex items-center justify-center shrink-0">
                 <FiAlertTriangle className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-                Delete Collection?
+              <h3 className="text-base font-medium text-black dark:text-white">
+                Delete collection?
               </h3>
             </div>
-            <p className="text-slate-600 dark:text-slate-300 text-sm mb-6 leading-relaxed">
-              Are you sure you want to delete <strong className="text-slate-800 dark:text-slate-100">{collection.name}</strong>? This action cannot be undone. Snippets inside this collection will not be deleted.
+            <p className="text-zinc-600 dark:text-zinc-300 text-sm mb-6 leading-relaxed">
+              Are you sure you want to delete <span className="font-medium text-black dark:text-white">{collection.name}</span>? Snippets inside this collection will not be deleted.
             </p>
             <div className="flex justify-end gap-3">
               <button
                 type="button"
                 onClick={() => setShowDeleteModal(false)}
-                className="btn-secondary text-sm px-4 py-2"
+                className="btn-secondary text-xs px-4 py-2"
                 disabled={deleting}
               >
                 Cancel
@@ -308,9 +307,9 @@ const CollectionDetail = () => {
                 type="button"
                 onClick={handleDeleteConfirm}
                 disabled={deleting}
-                className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-semibold transition-colors disabled:opacity-50"
+                className="px-4 py-2 bg-[#dc2626] hover:bg-red-700 text-white rounded-lg text-xs font-medium transition-colors duration-150 disabled:opacity-50"
               >
-                {deleting ? 'Deleting...' : 'Delete Collection'}
+                {deleting ? 'Deleting...' : 'Delete collection'}
               </button>
             </div>
           </div>

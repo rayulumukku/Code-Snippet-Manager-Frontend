@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="csm-favicon-title">
+  <title id="csm-favicon-title">Code Snippet Manager</title>
+  <rect width="256" height="256" rx="56" fill="#000000" />
+  <g id="symbol">
+    <path fill="#FFFFFF" d="M 68 44 H 192 L 154 82 H 82 V 154 L 44 192 V 68 A 24 24 0 0 1 68 44 Z" />
+    <path fill="#FFFFFF" d="M 188 212 H 64 L 102 174 H 174 V 102 L 212 64 V 188 A 24 24 0 0 1 188 212 Z" />
+    <path fill="#C6FF34" d="M 106 106 H 130 L 150 126 V 150 H 106 Z" />
+  </g>
+</svg>

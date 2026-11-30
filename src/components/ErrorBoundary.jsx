@@ -27,22 +27,22 @@ class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center p-4 bg-slate-50 dark:bg-custom-dark-bg transition-colors duration-200">
-          <div className="max-w-md w-full glass-strong rounded-2xl p-8 text-center shadow-2xl border border-slate-200 dark:border-white/10 animate-fade-in-up">
-            <div className="w-16 h-16 mx-auto mb-5 rounded-full bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 flex items-center justify-center shadow-inner">
-              <FiAlertTriangle className="w-8 h-8" />
+        <div className="min-h-screen flex items-center justify-center p-4 bg-white dark:bg-black transition-colors duration-150">
+          <div className="max-w-md w-full bg-white dark:bg-[#0f0f10] rounded-2xl p-8 text-center border border-black/[0.08] dark:border-white/[0.12] animate-fade-in-up">
+            <div className="w-12 h-12 mx-auto mb-4 rounded-xl bg-red-50/80 dark:bg-red-950/30 text-[#dc2626] dark:text-[#e5484d] flex items-center justify-center">
+              <FiAlertTriangle className="w-6 h-6" />
             </div>
 
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
+            <h1 className="text-xl font-medium text-black dark:text-white mb-2">
               Something went wrong
             </h1>
-            <p className="text-sm text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
-              An unexpected error occurred while rendering this page. Our team has been notified.
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-6 leading-relaxed">
+              An unexpected error occurred while rendering this page.
             </p>
 
             {this.state.error?.message && (
-              <div className="mb-6 p-3 bg-red-50/70 dark:bg-red-950/40 border border-red-200/60 dark:border-red-800/40 rounded-xl text-left overflow-auto max-h-32">
-                <p className="text-xs font-mono text-red-700 dark:text-red-300 break-words">
+              <div className="mb-6 p-3 bg-red-50/50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 rounded-lg text-left overflow-auto max-h-32">
+                <p className="text-xs font-mono text-[#dc2626] dark:text-[#e5484d] break-words">
                   {this.state.error.message}
                 </p>
               </div>

@@ -38,11 +38,11 @@ function App() {
           <ToastProvider>
             <Router basename={basename}>
               <StructuredData />
-              <div className="min-h-screen bg-white text-slate-900 dark:bg-custom-dark-bg dark:text-custom-dark-text antialiased selection:bg-orange-200/60 selection:text-slate-900">
+              <div className="min-h-screen bg-white text-black dark:bg-black dark:text-white antialiased selection:bg-[#C6FF34] selection:text-black dark:selection:bg-[#7E3BED] dark:selection:text-white">
                 <Navbar />
               <Suspense fallback={
                 <div className="min-h-[60vh] flex items-center justify-center">
-                  <div className="w-10 h-10 border-2 border-custom-orangered border-t-transparent rounded-full animate-spin" />
+                  <div className="w-10 h-10 border-2 border-[#7E3BED] dark:border-[#C6FF34] border-t-transparent dark:border-t-transparent rounded-full animate-spin" />
                 </div>
               }>
                 <Routes>

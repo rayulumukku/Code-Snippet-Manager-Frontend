@@ -179,14 +179,14 @@ const CommandPalette = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-14 sm:pt-20 px-4 bg-slate-900/60 backdrop-blur-md animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-14 sm:pt-20 px-4 bg-black/60 backdrop-blur-xs animate-fade-in">
       <div
         onKeyDown={handleKeyDown}
-        className="relative w-full max-w-2xl bg-white dark:bg-custom-dark-card border border-slate-200 dark:border-custom-dark-border rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[80vh] animate-scale-up"
+        className="relative w-full max-w-2xl bg-white dark:bg-[#0f0f10] border border-black/[0.08] dark:border-white/[0.12] rounded-2xl shadow-[0_8px_24px_rgba(0,0,0,0.12)] dark:shadow-none overflow-hidden flex flex-col max-h-[80vh] animate-scale-up"
       >
         {/* Input Header */}
-        <div className="flex items-center gap-3 px-5 py-4 border-b border-slate-100 dark:border-custom-dark-border">
-          <FiCommand className="w-5 h-5 text-custom-orangered shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-black/[0.08] dark:border-white/[0.08]">
+          <FiCommand className="w-4 h-4 text-[#7E3BED] dark:text-[#C6FF34] shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -195,18 +195,18 @@ const CommandPalette = ({ isOpen, onClose }) => {
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="Type a command or search library..."
-            className="flex-1 bg-transparent border-none outline-none text-base text-slate-900 dark:text-white placeholder-slate-400 focus:ring-0 p-0"
+            placeholder="Search snippets or run a command"
+            className="flex-1 bg-transparent border-none outline-none text-sm text-black dark:text-white placeholder-zinc-400 focus:ring-0 p-0"
           />
           {loading && (
-            <div className="w-4 h-4 border-2 border-custom-orangered border-t-transparent rounded-full animate-spin shrink-0" />
+            <div className="w-4 h-4 border-2 border-[#7E3BED] dark:border-[#C6FF34] border-t-transparent dark:border-t-transparent rounded-full animate-spin shrink-0" />
           )}
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-custom-dark-surface text-slate-400 hover:text-slate-600 transition-colors"
+            className="p-1.5 rounded-lg hover:bg-[#f4f4f5] dark:hover:bg-[#1a1a1a] text-zinc-400 hover:text-black dark:hover:text-white transition-colors duration-150"
           >
-            <FiX className="w-5 h-5" />
+            <FiX className="w-4 h-4" />
           </button>
         </div>
 
@@ -215,7 +215,7 @@ const CommandPalette = ({ isOpen, onClose }) => {
           {allItems.length > 0 ? (
             Object.entries(groupedItems).map(([category, items]) => (
               <div key={category}>
-                <div className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1.5 px-3">
+                <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1.5 px-3">
                   {category}
                 </div>
                 <div className="space-y-0.5">
@@ -232,19 +232,19 @@ const CommandPalette = ({ isOpen, onClose }) => {
               </div>
             ))
           ) : (
-            <div className="text-center py-12 text-slate-400 dark:text-slate-500 text-sm">
+            <div className="text-center py-12 text-zinc-500 dark:text-zinc-400 text-sm">
               No matching commands or snippets found.
             </div>
           )}
         </div>
 
         {/* Footer Keyboard Hints */}
-        <div className="px-5 py-2.5 bg-slate-50 dark:bg-custom-dark-surface border-t border-slate-100 dark:border-custom-dark-border flex items-center justify-between text-xs text-slate-400 dark:text-slate-500">
+        <div className="px-4 py-2.5 bg-[#fafafa] dark:bg-[#0a0a0a] border-t border-black/[0.08] dark:border-white/[0.08] flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
           <div className="flex items-center gap-3">
-            <span><kbd className="px-1.5 py-0.5 font-mono text-[10px] bg-white dark:bg-custom-dark-card border border-slate-200 dark:border-custom-dark-border rounded shadow-xs">↑↓</kbd> Navigate</span>
-            <span><kbd className="px-1.5 py-0.5 font-mono text-[10px] bg-white dark:bg-custom-dark-card border border-slate-200 dark:border-custom-dark-border rounded shadow-xs">↵</kbd> Select</span>
+            <span><kbd className="px-1.5 py-0.5 font-mono text-[11px] bg-white dark:bg-black border border-black/[0.08] dark:border-white/[0.1] rounded">↑↓</kbd> Navigate</span>
+            <span><kbd className="px-1.5 py-0.5 font-mono text-[11px] bg-white dark:bg-black border border-black/[0.08] dark:border-white/[0.1] rounded">↵</kbd> Select</span>
           </div>
-          <span><kbd className="px-1.5 py-0.5 font-mono text-[10px] bg-white dark:bg-custom-dark-card border border-slate-200 dark:border-custom-dark-border rounded shadow-xs">Esc</kbd> Close</span>
+          <span><kbd className="px-1.5 py-0.5 font-mono text-[11px] bg-white dark:bg-black border border-black/[0.08] dark:border-white/[0.1] rounded">Esc</kbd> Close</span>
         </div>
       </div>
     </div>

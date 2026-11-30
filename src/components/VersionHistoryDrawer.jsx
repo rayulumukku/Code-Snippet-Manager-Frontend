@@ -57,48 +57,48 @@ const VersionHistoryDrawer = ({ snippetId, currentSnippet, isOpen, onClose, onSn
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/60 backdrop-blur-sm animate-fade-in p-0 sm:p-3">
-      <div className="relative w-full max-w-3xl bg-white dark:bg-custom-dark-card border border-slate-200/80 dark:border-custom-dark-border rounded-none sm:rounded-3xl h-full shadow-2xl flex flex-col overflow-hidden animate-slide-left">
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-xs animate-fade-in p-0 sm:p-3">
+      <div className="relative w-full max-w-3xl bg-white dark:bg-[#0f0f10] border border-black/[0.08] dark:border-white/[0.12] rounded-none sm:rounded-2xl h-full shadow-[0_8px_24px_rgba(0,0,0,0.12)] dark:shadow-none flex flex-col overflow-hidden animate-slide-left">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-custom-dark-border">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-orange-500/20 text-custom-orangered flex items-center justify-center">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-black/[0.08] dark:border-white/[0.08] bg-[#fafafa] dark:bg-[#0a0a0a]">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-[#C6FF34] text-black dark:bg-[#7E3BED] dark:text-white flex items-center justify-center">
               <FiGitBranch className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white leading-tight">
-                Version History
+              <h2 className="text-base font-medium text-black dark:text-white leading-tight">
+                Version history
               </h2>
-              <p className="text-xs text-slate-400 dark:text-slate-500">
-                Compare line diffs or restore past code snapshots
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                Compare line diffs or restore past snapshots
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-custom-dark-surface text-slate-400 hover:text-slate-600 transition-colors"
+            className="p-1.5 rounded-lg hover:bg-[#f4f4f5] dark:hover:bg-[#1a1a1a] text-zinc-400 hover:text-black dark:hover:text-white transition-colors duration-150"
           >
-            <FiX className="w-5 h-5" />
+            <FiX className="w-4 h-4" />
           </button>
         </div>
 
         {/* Content Area */}
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {loading ? (
-            <div className="space-y-4">
+            <div className="space-y-3">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="h-24 rounded-2xl bg-slate-100 dark:bg-custom-dark-surface animate-pulse" />
+                <div key={i} className="h-24 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#f4f4f5] dark:bg-[#0a0a0a]" />
               ))}
             </div>
           ) : versions.length === 0 ? (
             <div className="text-center py-16">
-              <FiClock className="w-12 h-12 text-slate-300 dark:text-slate-600 mx-auto mb-3" />
-              <h3 className="text-base font-semibold text-slate-700 dark:text-slate-300">
+              <FiClock className="w-10 h-10 text-zinc-300 dark:text-zinc-600 mx-auto mb-3" strokeWidth={1.5} />
+              <h3 className="text-base font-medium text-black dark:text-white">
                 No past versions recorded
               </h3>
-              <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
-                Version history is automatically logged when code is edited.
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+                Version history is logged when code is edited.
               </p>
             </div>
           ) : (
@@ -106,22 +106,22 @@ const VersionHistoryDrawer = ({ snippetId, currentSnippet, isOpen, onClose, onSn
               {/* Diff Comparison Panel if a version is selected */}
               {selectedVersion && currentSnippet && (
                 <div>
-                  <h3 className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2">
-                    Line Diff (Active Code vs v{selectedVersion.versionNumber})
+                  <h3 className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2">
+                    Line diff (Active code vs v{selectedVersion.versionNumber})
                   </h3>
                   <CodeDiffView
                     oldCode={selectedVersion.code}
                     newCode={currentSnippet.code}
                     oldTitle={`v${selectedVersion.versionNumber} (${new Date(selectedVersion.createdAt).toLocaleDateString()})`}
-                    newTitle="Active Current Snippet"
+                    newTitle="Active current snippet"
                   />
                 </div>
               )}
 
               {/* Version History Cards Timeline */}
               <div>
-                <h3 className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-3">
-                  Snapshots History ({versions.length})
+                <h3 className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-3">
+                  Snapshots ({versions.length})
                 </h3>
                 <div className="space-y-3">
                   {versions.map((ver) => (
@@ -143,17 +143,17 @@ const VersionHistoryDrawer = ({ snippetId, currentSnippet, isOpen, onClose, onSn
 
         {/* Restore Confirmation Modal */}
         {confirmRestoreVersion && (
-          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-            <div className="bg-white dark:bg-custom-dark-card border border-slate-200 dark:border-custom-dark-border p-6 rounded-3xl shadow-2xl max-w-sm w-full animate-scale-up text-center space-y-4">
-              <div className="w-12 h-12 rounded-full bg-amber-100 dark:bg-amber-950/40 text-amber-500 flex items-center justify-center mx-auto">
-                <FiRotateCcw className="w-6 h-6" />
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+            <div className="bg-white dark:bg-[#0f0f10] border border-black/[0.08] dark:border-white/[0.12] p-6 rounded-2xl shadow-[0_8px_24px_rgba(0,0,0,0.12)] dark:shadow-none max-w-sm w-full animate-scale-up text-center space-y-4">
+              <div className="w-11 h-11 rounded-xl bg-[#C6FF34] text-black dark:bg-[#7E3BED] dark:text-white flex items-center justify-center mx-auto">
+                <FiRotateCcw className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-lg font-bold text-slate-900 dark:text-white">
-                  Restore Version v{confirmRestoreVersion.versionNumber}?
+                <h4 className="text-base font-medium text-black dark:text-white">
+                  Restore version v{confirmRestoreVersion.versionNumber}?
                 </h4>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                  This will update active snippet code to version v{confirmRestoreVersion.versionNumber} and create a new restore snapshot point.
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-relaxed">
+                  This updates the active snippet code to v{confirmRestoreVersion.versionNumber} and records a snapshot.
                 </p>
               </div>
               <div className="flex gap-2">
@@ -168,9 +168,9 @@ const VersionHistoryDrawer = ({ snippetId, currentSnippet, isOpen, onClose, onSn
                   type="button"
                   onClick={() => handleRestore(confirmRestoreVersion)}
                   disabled={restoring}
-                  className="btn-primary flex-1 py-2 text-xs bg-amber-500 hover:bg-amber-600 border-none text-white"
+                  className="btn-primary flex-1 py-2 text-xs"
                 >
-                  {restoring ? 'Restoring...' : 'Confirm Restore'}
+                  {restoring ? 'Restoring...' : 'Confirm restore'}
                 </button>
               </div>
             </div>

@@ -32,18 +32,18 @@ const CodeDiffView = ({ oldCode = '', newCode = '', oldTitle = 'Previous Version
   const diffLines = useMemo(() => computeLineDiff(oldCode, newCode), [oldCode, newCode]);
 
   return (
-    <div className="rounded-2xl border border-slate-200 dark:border-custom-dark-border bg-slate-900 overflow-hidden font-mono text-xs shadow-xl animate-fade-in">
+    <div className="rounded-xl border border-black/[0.1] dark:border-white/[0.1] bg-[#0a0a0a] overflow-hidden font-mono text-xs animate-fade-in">
       {/* Controls Bar */}
-      <div className="flex items-center justify-between px-4 py-2.5 bg-slate-800/80 border-b border-slate-700/60 text-slate-300">
-        <span className="font-sans font-semibold text-xs text-slate-400">
-          Comparing Versions
+      <div className="flex items-center justify-between px-4 py-2.5 bg-[#111111] border-b border-white/[0.08] text-zinc-300">
+        <span className="font-sans font-medium text-xs text-zinc-400">
+          Comparing versions
         </span>
-        <div className="flex items-center gap-1 p-0.5 bg-slate-900 rounded-lg border border-slate-700/60">
+        <div className="flex items-center gap-1 p-0.5 bg-black rounded-lg border border-white/[0.08]">
           <button
             type="button"
             onClick={() => setViewMode('split')}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-colors ${
-              viewMode === 'split' ? 'bg-orange-500 text-white font-semibold' : 'text-slate-400 hover:text-white'
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-colors duration-150 ${
+              viewMode === 'split' ? 'bg-[#C6FF34] text-black font-medium' : 'text-zinc-400 hover:text-white'
             }`}
           >
             <FiColumns className="w-3.5 h-3.5" /> Split
@@ -51,8 +51,8 @@ const CodeDiffView = ({ oldCode = '', newCode = '', oldTitle = 'Previous Version
           <button
             type="button"
             onClick={() => setViewMode('unified')}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-colors ${
-              viewMode === 'unified' ? 'bg-orange-500 text-white font-semibold' : 'text-slate-400 hover:text-white'
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-colors duration-150 ${
+              viewMode === 'unified' ? 'bg-[#C6FF34] text-black font-medium' : 'text-zinc-400 hover:text-white'
             }`}
           >
             <FiList className="w-3.5 h-3.5" /> Unified
@@ -62,10 +62,10 @@ const CodeDiffView = ({ oldCode = '', newCode = '', oldTitle = 'Previous Version
 
       {/* Code Diff Display */}
       {viewMode === 'split' ? (
-        <div className="grid grid-cols-2 divide-x divide-slate-800 overflow-x-auto max-h-[60vh]">
+        <div className="grid grid-cols-2 divide-x divide-white/[0.08] overflow-x-auto max-h-[60vh]">
           {/* Left Column (Old Version) */}
           <div className="p-3">
-            <div className="inline-block px-2.5 py-1 rounded-lg bg-red-950/40 text-red-300 border border-red-900/50 mb-2 text-[11px] font-bold font-sans truncate">
+            <div className="inline-block px-2.5 py-1 rounded-md bg-red-950/40 text-red-300 border border-red-900/50 mb-2 text-[11px] font-medium font-sans truncate">
               - {oldTitle}
             </div>
             <pre className="space-y-0.5">
@@ -76,10 +76,10 @@ const CodeDiffView = ({ oldCode = '', newCode = '', oldTitle = 'Previous Version
                   <div
                     key={idx}
                     className={`flex items-start gap-3 px-1.5 py-0.5 rounded ${
-                      isRemoved ? 'bg-red-950/40 text-red-300' : 'text-slate-300'
+                      isRemoved ? 'bg-red-950/40 text-red-300' : 'text-zinc-300'
                     }`}
                   >
-                    <span className="w-6 text-right select-none text-slate-600 shrink-0">{line.oldLine}</span>
+                    <span className="w-6 text-right select-none text-zinc-600 tabular-nums shrink-0">{line.oldLine}</span>
                     <span className="whitespace-pre truncate">{line.value || ' '}</span>
                   </div>
                 );
@@ -89,7 +89,7 @@ const CodeDiffView = ({ oldCode = '', newCode = '', oldTitle = 'Previous Version
 
           {/* Right Column (New Version) */}
           <div className="p-3">
-            <div className="inline-block px-2.5 py-1 rounded-lg bg-emerald-950/40 text-emerald-300 border border-emerald-900/50 mb-2 text-[11px] font-bold font-sans truncate">
+            <div className="inline-block px-2.5 py-1 rounded-md bg-emerald-950/40 text-emerald-300 border border-emerald-900/50 mb-2 text-[11px] font-medium font-sans truncate">
               + {newTitle}
             </div>
             <pre className="space-y-0.5">
@@ -100,10 +100,10 @@ const CodeDiffView = ({ oldCode = '', newCode = '', oldTitle = 'Previous Version
                   <div
                     key={idx}
                     className={`flex items-start gap-3 px-1.5 py-0.5 rounded ${
-                      isAdded ? 'bg-emerald-950/40 text-emerald-300' : 'text-slate-300'
+                      isAdded ? 'bg-emerald-950/40 text-emerald-300' : 'text-zinc-300'
                     }`}
                   >
-                    <span className="w-6 text-right select-none text-slate-600 shrink-0">{line.newLine}</span>
+                    <span className="w-6 text-right select-none text-zinc-600 tabular-nums shrink-0">{line.newLine}</span>
                     <span className="whitespace-pre truncate">{line.value || ' '}</span>
                   </div>
                 );
@@ -126,13 +126,13 @@ const CodeDiffView = ({ oldCode = '', newCode = '', oldTitle = 'Previous Version
                       ? 'bg-emerald-950/40 text-emerald-300'
                       : isRemoved
                       ? 'bg-red-950/40 text-red-300'
-                      : 'text-slate-300'
+                      : 'text-zinc-300'
                   }`}
                 >
-                  <span className="w-4 text-center font-bold shrink-0">
+                  <span className="w-4 text-center font-medium shrink-0">
                     {isAdded ? '+' : isRemoved ? '-' : ' '}
                   </span>
-                  <span className="w-6 text-right select-none text-slate-600 shrink-0">
+                  <span className="w-6 text-right select-none text-zinc-600 tabular-nums shrink-0">
                     {line.oldLine || line.newLine}
                   </span>
                   <span className="whitespace-pre truncate">{line.value || ' '}</span>

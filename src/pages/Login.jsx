@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import BrandLogo from '../components/BrandLogo';
 
 const EyeIcon = ({ open }) =>
   open ? (
@@ -47,30 +48,24 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-slate-50 dark:bg-custom-dark-bg py-12 px-4">
-      {/* Background decoration */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-gradient-to-br from-orange-400/20 to-red-500/10 rounded-full blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-gradient-to-tr from-orange-400/10 to-red-500/20 rounded-full blur-3xl" />
-      </div>
-
+    <div className="min-h-screen flex items-center justify-center relative bg-white dark:bg-black py-12 px-4">
       <div className="relative w-full max-w-md animate-fade-in-up">
         {/* Logo */}
         <div className="text-center mb-8">
-          <Link to="/" className="inline-flex items-center gap-2 text-2xl font-bold gradient-text">
-            <img src={`${import.meta.env.BASE_URL}logo.png`} alt="CSM Logo" className="w-10 h-10 rounded-full object-contain shadow-md" />
+          <Link to="/" className="inline-flex items-center gap-2.5 text-xl font-medium tracking-tight text-black dark:text-white">
+            <BrandLogo className="w-8 h-8" />
             Code Snippet Manager
           </Link>
-          <h1 className="mt-6 text-3xl font-bold text-slate-900 dark:text-white">Welcome back</h1>
-          <p className="mt-2 text-slate-500 dark:text-slate-400 text-sm">Sign in to your account to continue</p>
+          <h1 className="mt-6 text-2xl sm:text-3xl font-medium tracking-tight text-black dark:text-white">Sign in</h1>
+          <p className="mt-1.5 text-zinc-500 dark:text-zinc-400 text-sm">Enter your credentials to access your library</p>
         </div>
 
         {/* Card */}
-        <div className="glass-strong rounded-2xl p-8 shadow-xl">
+        <div className="bg-white dark:bg-[#0f0f10] border border-black/[0.08] dark:border-white/[0.1] rounded-2xl p-6 sm:p-8">
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Email */}
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              <label htmlFor="email" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
                 Email address
               </label>
               <input
@@ -89,7 +84,7 @@ const Login = () => {
             {/* Password */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label htmlFor="password" className="block text-sm font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="password" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">
                   Password
                 </label>
               </div>
@@ -108,7 +103,7 @@ const Login = () => {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-black dark:hover:text-white transition-colors duration-150"
                   aria-label="Toggle password visibility"
                 >
                   <EyeIcon open={showPassword} />
@@ -125,16 +120,16 @@ const Login = () => {
             >
               {loading ? (
                 <>
-                  <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  Signing in...
+                  <span className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                  Signing in
                 </>
               ) : 'Sign in'}
             </button>
           </form>
 
           <div className="mt-6 text-center text-sm">
-            <span className="text-slate-500 dark:text-slate-400">Don't have an account? </span>
-            <Link to="/register" className="font-semibold text-custom-orangered hover:text-orange-600 transition-colors">
+            <span className="text-zinc-500 dark:text-zinc-400">Don&apos;t have an account? </span>
+            <Link to="/register" className="font-medium text-[#7E3BED] dark:text-[#C6FF34] hover:underline">
               Create one
             </Link>
           </div>

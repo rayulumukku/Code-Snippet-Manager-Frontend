@@ -37,18 +37,18 @@ const TagFilter = ({ selectedTags = [], onTagToggle, onClearAll, className = '' 
   }
 
   return (
-    <div className={`flex flex-col gap-2.5 ${className}`}>
+    <div className={`flex flex-col gap-3 ${className}`}>
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
-          <FiTag className="w-3.5 h-3.5 text-custom-orangered" />
-          <span>Popular Tags</span>
+        <div className="flex items-center gap-2 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+          <FiTag className="w-3.5 h-3.5" />
+          <span>Popular tags</span>
         </div>
 
         {selectedTags.length > 0 && (
           <button
             type="button"
             onClick={onClearAll}
-            className="flex items-center gap-1 text-xs text-custom-orangered hover:text-orange-600 font-medium transition-colors"
+            className="flex items-center gap-1 text-xs text-[#7E3BED] dark:text-[#C6FF34] hover:underline font-medium transition-colors duration-150"
           >
             <FiX className="w-3.5 h-3.5" />
             Clear filter ({selectedTags.length})

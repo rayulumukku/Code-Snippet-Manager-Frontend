@@ -199,10 +199,10 @@ const Search = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
       {/* Header */}
       <div className="mb-8 max-w-xl">
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-          Explore the <span className="gradient-text">Library</span>
+        <h1 className="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-black dark:text-white leading-tight">
+          Explore the <span className="text-[#7E3BED] dark:text-[#C6FF34]">library</span>
         </h1>
-        <p className="text-slate-500 dark:text-slate-400 mt-2 text-base leading-relaxed">
+        <p className="text-zinc-600 dark:text-zinc-400 mt-2 text-base leading-relaxed">
           Search helper functions, algorithms, or snippets with weighted full-text matching.
         </p>
       </div>
@@ -210,23 +210,23 @@ const Search = () => {
       {/* Main Search Panel */}
       <form
         onSubmit={handleSearch}
-        className="bg-white dark:bg-custom-dark-card border border-slate-200 dark:border-custom-dark-border/80 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-xl hover:shadow-2xl transition-all duration-300 mb-8"
+        className="bg-white dark:bg-[#0f0f10] border border-black/[0.08] dark:border-white/[0.1] rounded-2xl p-5 sm:p-6 mb-8"
       >
-        <div className="space-y-6">
+        <div className="space-y-5">
           {/* Top Controls: Search Type + Advanced Filters Toggle */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             {/* Segmented Control / Tab Switcher for Search Type */}
-            <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-custom-dark-surface rounded-xl w-fit">
+            <div className="flex items-center gap-1 p-1 bg-[#f4f4f5] dark:bg-[#0a0a0a] border border-black/[0.08] dark:border-white/[0.08] rounded-lg w-fit">
               <button
                 type="button"
                 onClick={() => {
                   setType('snippets');
                   setPage(1);
                 }}
-                className={`px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 ${
+                className={`px-3.5 py-1.5 text-sm font-medium rounded-md transition-colors duration-150 ${
                   type === 'snippets'
-                    ? 'bg-white dark:bg-custom-dark-card text-slate-900 dark:text-white shadow-sm'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
+                    ? 'bg-[#7E3BED] text-white dark:bg-[#C6FF34] dark:text-black'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
                 }`}
               >
                 Snippets
@@ -237,10 +237,10 @@ const Search = () => {
                   setType('collections');
                   setPage(1);
                 }}
-                className={`px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 ${
+                className={`px-3.5 py-1.5 text-sm font-medium rounded-md transition-colors duration-150 ${
                   type === 'collections'
-                    ? 'bg-white dark:bg-custom-dark-card text-slate-900 dark:text-white shadow-sm'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
+                    ? 'bg-[#7E3BED] text-white dark:bg-[#C6FF34] dark:text-black'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
                 }`}
               >
                 Collections
@@ -252,14 +252,14 @@ const Search = () => {
               <button
                 type="button"
                 onClick={() => setShowFilters(!showFilters)}
-                className={`inline-flex items-center gap-1.5 text-sm font-semibold px-4.5 py-2 rounded-xl transition-all duration-200 ${
+                className={`inline-flex items-center gap-1.5 text-sm font-medium px-3.5 py-1.5 rounded-lg transition-colors duration-150 ${
                   showFilters
-                    ? 'bg-orange-50 dark:bg-orange-950/20 text-custom-orangered'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+                    ? 'bg-[#C6FF34]/30 text-black dark:bg-[#7E3BED]/25 dark:text-[#C6FF34]'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white hover:bg-[#f4f4f5] dark:hover:bg-[#141415]'
                 }`}
               >
                 <FiSliders className="w-4 h-4" />
-                {showFilters ? 'Hide Filters' : 'Advanced Filters'}
+                {showFilters ? 'Hide filters' : 'Advanced filters'}
               </button>
             )}
           </div>
@@ -267,8 +267,8 @@ const Search = () => {
           {/* Search Query Input Bar */}
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
-              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
-                <FiSearch className="w-5 h-5" />
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-400 dark:text-zinc-500">
+                <FiSearch className="w-4 h-4" />
               </div>
               <input
                 type="text"
@@ -283,7 +283,7 @@ const Search = () => {
                     ? 'Search code, titles, tags, descriptions...'
                     : 'Search collection names or descriptions...'
                 }
-                className="w-full pl-12 pr-10 py-3.5 bg-slate-50 dark:bg-custom-dark-surface/50 border border-slate-200 dark:border-custom-dark-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-custom-orangered/30 focus:border-custom-orangered text-slate-900 dark:text-white transition-all duration-150 placeholder-slate-400 dark:placeholder-slate-500 text-sm sm:text-base shadow-inner"
+                className="w-full pl-10 pr-10 py-2.5 bg-[#fafafa] dark:bg-[#0a0a0a] border border-black/[0.1] dark:border-white/[0.12] rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E3BED]/40 dark:focus-visible:ring-[#C6FF34]/40 focus-visible:border-[#7E3BED] dark:focus-visible:border-[#C6FF34] text-black dark:text-white transition-[border-color,box-shadow] duration-150 placeholder-zinc-400 dark:placeholder-zinc-500 text-sm"
               />
               {query && (
                 <button
@@ -292,13 +292,13 @@ const Search = () => {
                     setQuery('');
                     setPage(1);
                   }}
-                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 transition-colors"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-zinc-400 hover:text-black dark:hover:text-white transition-colors duration-150"
                 >
                   <FiX className="w-4 h-4" />
                 </button>
               )}
             </div>
-            <button type="submit" className="btn-primary shrink-0 py-3.5 px-6">
+            <button type="submit" className="btn-primary shrink-0 py-2.5 px-5 text-sm">
               Search
             </button>
           </div>
@@ -306,8 +306,8 @@ const Search = () => {
           {/* Trending Search Topics */}
           {trending.length > 0 && (
             <div className="flex items-center gap-2 pt-1 overflow-x-auto text-xs">
-              <span className="flex items-center gap-1 font-semibold text-slate-400 dark:text-slate-500 shrink-0">
-                <FiTrendingUp className="w-3.5 h-3.5 text-custom-orangered" /> Trending:
+              <span className="flex items-center gap-1.5 font-medium text-zinc-500 dark:text-zinc-400 shrink-0">
+                <FiTrendingUp className="w-3.5 h-3.5" /> Trending
               </span>
               <div className="flex items-center gap-1.5 shrink-0">
                 {trending.map((item, idx) => {
@@ -321,7 +321,7 @@ const Search = () => {
                         setQuery(term);
                         setPage(1);
                       }}
-                      className="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-custom-dark-surface hover:bg-orange-50 dark:hover:bg-orange-950/20 text-slate-600 dark:text-slate-300 hover:text-custom-orangered transition-colors border border-slate-200/60 dark:border-custom-dark-border"
+                      className="px-2.5 py-0.5 rounded-md bg-[#f4f4f5] dark:bg-[#141415] hover:border-[#7E3BED] dark:hover:border-[#C6FF34] text-zinc-700 dark:text-zinc-300 hover:text-[#7E3BED] dark:hover:text-[#C6FF34] transition-colors duration-150 border border-black/[0.08] dark:border-white/[0.08]"
                     >
                       {term}
                     </button>
@@ -333,7 +333,7 @@ const Search = () => {
 
           {/* Expandable Advanced Filters Section (Snippets Only) */}
           {type === 'snippets' && showFilters && (
-            <div className="space-y-4 pt-4 border-t border-slate-100 dark:border-custom-dark-border/60">
+            <div className="space-y-4 pt-4 border-t border-black/[0.08] dark:border-white/[0.08]">
               <SearchFilterPanel
                 sort={sort}
                 onSortChange={(s) => {
@@ -359,9 +359,9 @@ const Search = () => {
               />
 
               {/* Tag Input & Cloud */}
-              <div className="p-5 bg-white dark:bg-custom-dark-card border border-slate-200 dark:border-custom-dark-border rounded-2xl shadow-sm">
-                <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                  Filter by Tags
+              <div className="p-5 bg-white dark:bg-[#0a0a0a] border border-black/[0.08] dark:border-white/[0.1] rounded-xl">
+                <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-2">
+                  Filter by tags
                 </label>
                 <TagInput
                   tags={tags}
@@ -389,11 +389,11 @@ const Search = () => {
       {/* Results Header / Stats Info */}
       {results.length > 0 && !loading && (
         <div className="flex items-center justify-between mb-5 px-1 animate-fade-in">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+          <h2 className="text-lg font-medium text-black dark:text-white tabular-nums">
             {type === 'snippets' ? 'Snippets' : 'Collections'} ({pagination.total})
           </h2>
-          <span className="text-xs text-slate-400 dark:text-slate-500 flex items-center gap-1 font-mono">
-            <FiClock className="w-3.5 h-3.5 text-slate-400" /> Resolved in {pagination.executionTimeMs}ms
+          <span className="text-xs text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5 font-mono tabular-nums">
+            <FiClock className="w-3.5 h-3.5" /> Resolved in {pagination.executionTimeMs}ms
           </span>
         </div>
       )}
@@ -404,7 +404,7 @@ const Search = () => {
           {Array.from({ length: 8 }).map((_, i) => (
             <div
               key={i}
-              className="h-64 rounded-2xl border border-slate-200 dark:border-custom-dark-border bg-slate-100 dark:bg-custom-dark-surface animate-pulse"
+              className="h-64 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#f4f4f5] dark:bg-[#0f0f10]"
             />
           ))}
         </div>
@@ -425,32 +425,32 @@ const Search = () => {
               {results.map((collection) => (
                 <div
                   key={collection._id}
-                  className="group bg-white dark:bg-custom-dark-card border border-slate-200 dark:border-custom-dark-border rounded-2xl p-5 shadow-sm hover:shadow-xl dark:hover:shadow-black/40 hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between"
+                  className="group bg-white dark:bg-[#0f0f10] border border-black/[0.08] dark:border-white/[0.1] rounded-2xl p-5 card-hover flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center gap-2 mb-3">
-                      <FiFolder className="w-5 h-5 text-custom-orangered" />
+                      <FiFolder className="w-4 h-4 text-[#7E3BED] dark:text-[#C6FF34]" />
                       <Link to={`/collections/${collection._id}`} className="flex-1 min-w-0">
-                        <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 group-hover:text-custom-orangered transition-colors duration-150 truncate">
+                        <h3 className="text-base font-medium text-black dark:text-white group-hover:text-[#7E3BED] dark:group-hover:text-[#C6FF34] transition-colors duration-150 truncate">
                           {collection.name}
                         </h3>
                       </Link>
                     </div>
                     {collection.description && (
-                      <p className="text-sm text-slate-500 dark:text-slate-400 mb-4 line-clamp-2 leading-relaxed">
+                      <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-4 line-clamp-2 leading-relaxed">
                         {collection.description}
                       </p>
                     )}
                   </div>
-                  <div className="flex items-center justify-between mt-auto pt-3 border-t border-slate-100 dark:border-custom-dark-border/60">
-                    <span className="text-xs text-slate-500 dark:text-slate-400">
-                      By <span className="font-semibold text-slate-700 dark:text-slate-200">{collection.owner?.username}</span> · {collection.snippets?.length || 0} snippets
+                  <div className="flex items-center justify-between mt-auto pt-3 border-t border-black/[0.08] dark:border-white/[0.08]">
+                    <span className="text-xs text-zinc-500 dark:text-zinc-400 font-mono tabular-nums">
+                      By <span className="font-sans font-medium text-zinc-800 dark:text-zinc-200">{collection.owner?.username}</span> · {collection.snippets?.length || 0} snippets
                     </span>
                     <span
-                      className={`px-2.5 py-1 text-xs font-semibold rounded-full ${
+                      className={`px-2 py-0.5 text-[11px] font-medium rounded-md ${
                         collection.isPublic
-                          ? 'bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/40'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700'
+                          ? 'bg-emerald-50 dark:bg-emerald-950/30 text-[#16a34a] dark:text-[#4cc38a]'
+                          : 'bg-[#f4f4f5] dark:bg-[#141415] text-zinc-600 dark:text-zinc-400'
                       }`}
                     >
                       {collection.isPublic ? 'Public' : 'Private'}
@@ -476,13 +476,13 @@ const Search = () => {
           )}
         </div>
       ) : query || language || author || dateRange || tags.length > 0 ? (
-        <div className="text-center py-16 bg-white dark:bg-custom-dark-card border border-slate-200 dark:border-custom-dark-border/80 rounded-3xl shadow-sm animate-fade-in">
-          <div className="flex justify-center text-slate-300 dark:text-slate-600 mb-4">
-            <FiFolder className="text-6xl" />
+        <div className="text-center py-16 bg-white dark:bg-[#0f0f10] border border-black/[0.08] dark:border-white/[0.1] rounded-2xl animate-fade-in">
+          <div className="flex justify-center text-zinc-300 dark:text-zinc-600 mb-4">
+            <FiFolder className="w-10 h-10" strokeWidth={1.5} />
           </div>
-          <p className="text-slate-700 dark:text-slate-300 text-lg font-semibold">No results found</p>
-          <p className="text-slate-400 dark:text-slate-500 text-sm mt-1 max-w-xs mx-auto mb-4">
-            We couldn't find matches for your search. Try refining your keywords or resetting filters.
+          <p className="text-black dark:text-white text-base font-medium">No results found</p>
+          <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1 max-w-xs mx-auto mb-4">
+            We couldn&apos;t find matches for your search. Try refining your keywords or resetting filters.
           </p>
           <button type="button" onClick={handleClearAllFilters} className="btn-secondary text-xs">
             Reset All Filters
@@ -490,14 +490,14 @@ const Search = () => {
         </div>
       ) : (
         /* Initial Search Page Info State */
-        <div className="text-center py-20 bg-slate-50/50 dark:bg-custom-dark-card/30 border border-dashed border-slate-200 dark:border-custom-dark-border rounded-3xl animate-fade-in">
-          <div className="flex justify-center text-slate-300 dark:text-slate-600 mb-4">
-            <FiSearch className="text-6xl" />
+        <div className="text-center py-20 bg-[#fafafa] dark:bg-[#0a0a0a] border border-black/[0.08] dark:border-white/[0.08] rounded-2xl animate-fade-in">
+          <div className="flex justify-center text-zinc-300 dark:text-zinc-600 mb-4">
+            <FiSearch className="w-10 h-10" strokeWidth={1.5} />
           </div>
-          <h3 className="text-lg font-bold text-slate-700 dark:text-slate-300 mb-1">
+          <h3 className="text-base font-medium text-black dark:text-white mb-1">
             Search the Library
           </h3>
-          <p className="text-slate-400 dark:text-slate-500 text-sm max-w-sm mx-auto">
+          <p className="text-zinc-500 dark:text-zinc-400 text-sm max-w-sm mx-auto">
             Choose whether to search for Code Snippets or Curated Collections above.
           </p>
         </div>

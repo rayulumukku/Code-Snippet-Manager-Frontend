@@ -218,10 +218,10 @@ const SnippetEditor = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center dark:bg-custom-dark-bg">
+      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-black">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 border-2 border-custom-orangered border-t-transparent rounded-full animate-spin" />
-          <p className="text-slate-500 dark:text-slate-400 text-sm">Loading snippet...</p>
+          <div className="w-8 h-8 border-2 border-[#7E3BED] dark:border-[#C6FF34] border-t-transparent dark:border-t-transparent rounded-full animate-spin" />
+          <p className="text-zinc-500 dark:text-zinc-400 text-sm">Loading snippet</p>
         </div>
       </div>
     );
@@ -230,19 +230,19 @@ const SnippetEditor = () => {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-          {isEdit ? 'Edit Snippet' : 'Create New Snippet'}
+        <h1 className="text-2xl sm:text-3xl font-medium tracking-tight text-black dark:text-white">
+          {isEdit ? 'Edit snippet' : 'Create snippet'}
         </h1>
-        <p className="text-slate-500 dark:text-slate-400 mt-1 text-sm">
-          {isEdit ? 'Update your snippet below.' : 'Share a piece of code with the community.'}
+        <p className="text-zinc-500 dark:text-zinc-400 mt-1 text-sm">
+          {isEdit ? 'Update your snippet below.' : 'Store and share a reusable piece of code.'}
         </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Title */}
         <div>
-          <label htmlFor="title" className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-            Title <span className="text-red-500">*</span>
+          <label htmlFor="title" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
+            Title <span className="text-[#dc2626] dark:text-[#e5484d]">*</span>
           </label>
           <input
             type="text"
@@ -252,15 +252,15 @@ const SnippetEditor = () => {
             maxLength={200}
             value={formData.title}
             onChange={handleChange}
-            placeholder="e.g. Debounce function in JavaScript"
+            placeholder="Debounce function in JavaScript"
             className="input-style"
           />
         </div>
 
         {/* Description */}
         <div>
-          <label htmlFor="description" className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-            Description <span className="text-slate-400 text-xs font-normal">(optional)</span>
+          <label htmlFor="description" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
+            Description <span className="text-zinc-400 text-xs font-normal">(optional)</span>
           </label>
           <textarea
             id="description"
@@ -269,15 +269,15 @@ const SnippetEditor = () => {
             maxLength={1000}
             value={formData.description}
             onChange={handleChange}
-            placeholder="Briefly describe what this snippet does..."
+            placeholder="Briefly describe what this snippet does"
             className="input-style resize-none"
           />
         </div>
 
         {/* Language */}
         <div>
-          <label htmlFor="language" className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-            Language <span className="text-red-500">*</span>
+          <label htmlFor="language" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
+            Language <span className="text-[#dc2626] dark:text-[#e5484d]">*</span>
           </label>
           <select
             id="language"
@@ -296,10 +296,10 @@ const SnippetEditor = () => {
         {/* Code */}
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-            <label htmlFor="code" className="block text-sm font-semibold text-slate-700 dark:text-slate-300">
-              Code <span className="text-red-500">*</span>
+            <label htmlFor="code" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+              Code <span className="text-[#dc2626] dark:text-[#e5484d]">*</span>
             </label>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
               <select
                 aria-label="Starter Templates"
                 onChange={(e) => {
@@ -318,9 +318,9 @@ const SnippetEditor = () => {
                   e.target.value = '';
                 }}
                 defaultValue=""
-                className="text-xs px-2.5 py-1 rounded-lg border border-slate-200 dark:border-custom-dark-border bg-white dark:bg-custom-dark-card text-slate-700 dark:text-slate-300 hover:border-custom-orangered transition-colors cursor-pointer"
+                className="text-xs px-2.5 py-1 rounded-md border border-black/[0.1] dark:border-white/[0.12] bg-white dark:bg-[#0a0a0a] text-black dark:text-white hover:border-[#7E3BED] dark:hover:border-[#C6FF34] transition-colors duration-150 cursor-pointer"
               >
-                <option value="" disabled>⚡ Load Template...</option>
+                <option value="" disabled>Load template</option>
                 {STARTER_TEMPLATES.map(t => (
                   <option key={t.name} value={t.name}>{t.name}</option>
                 ))}
@@ -331,14 +331,14 @@ const SnippetEditor = () => {
                     type="button"
                     onClick={formatCurrentCode}
                     title="Clean up indentation & formatting (Alt+Shift+F)"
-                    className="text-xs text-slate-600 dark:text-slate-300 hover:text-custom-orangered font-medium transition-colors"
+                    className="text-xs text-zinc-600 dark:text-zinc-300 hover:text-[#7E3BED] dark:hover:text-[#C6FF34] font-medium transition-colors duration-150"
                   >
-                    ✨ Format
+                    Format
                   </button>
                   <button
                     type="button"
                     onClick={() => setShowPreview(!showPreview)}
-                    className="text-xs text-custom-orangered hover:text-orange-600 font-medium transition-colors"
+                    className="text-xs text-[#7E3BED] dark:text-[#C6FF34] hover:underline font-medium transition-colors duration-150"
                   >
                     {showPreview ? 'Hide preview' : 'Show preview'}
                   </button>
@@ -354,15 +354,17 @@ const SnippetEditor = () => {
             value={formData.code}
             onChange={handleChange}
             onKeyDown={handleKeyDown}
-            placeholder="Paste your code here (press Tab to indent with 2 spaces)..."
+            placeholder="Paste your code here (Tab indents by 2 spaces)"
             className="input-style font-mono text-sm resize-y"
           />
-          <div className="mt-1 flex items-center justify-between text-[11px] text-slate-400">
-            <span>💡 Press <kbd className="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono">Tab</kbd> to indent, <kbd className="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono">Shift+Tab</kbd> to unindent, or <kbd className="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono">Alt+Shift+F</kbd> to auto-format.</span>
+          <div className="mt-1.5 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+            <span>
+              Press <kbd className="px-1.5 py-0.5 rounded bg-[#f4f4f5] dark:bg-[#141415] border border-black/[0.08] dark:border-white/[0.1] font-mono text-[11px]">Tab</kbd> to indent, <kbd className="px-1.5 py-0.5 rounded bg-[#f4f4f5] dark:bg-[#141415] border border-black/[0.08] dark:border-white/[0.1] font-mono text-[11px]">Shift+Tab</kbd> to unindent, or <kbd className="px-1.5 py-0.5 rounded bg-[#f4f4f5] dark:bg-[#141415] border border-black/[0.08] dark:border-white/[0.1] font-mono text-[11px]">Alt+Shift+F</kbd> to format.
+            </span>
           </div>
           {formData.code && showPreview && (
-            <div className="mt-3 rounded-xl overflow-hidden border border-slate-200 dark:border-custom-dark-border animate-fade-in">
-              <div className="px-4 py-2 text-xs font-semibold text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-custom-dark-surface border-b border-slate-200 dark:border-custom-dark-border">
+            <div className="mt-3 rounded-xl overflow-hidden border border-black/[0.08] dark:border-white/[0.1] animate-fade-in">
+              <div className="px-4 py-2 text-xs font-medium text-zinc-500 dark:text-zinc-400 bg-[#fafafa] dark:bg-[#0a0a0a] border-b border-black/[0.08] dark:border-white/[0.08]">
                 Preview
               </div>
               <SyntaxHighlighter
@@ -380,8 +382,8 @@ const SnippetEditor = () => {
 
         {/* Tags */}
         <div>
-          <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-            Tags <span className="text-slate-400 text-xs font-normal">(optional, max 10)</span>
+          <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
+            Tags <span className="text-zinc-400 text-xs font-normal">(optional, max 10)</span>
           </label>
           <TagInput
             tags={formData.tags}
@@ -390,13 +392,13 @@ const SnippetEditor = () => {
         </div>
 
         {/* Visibility toggle */}
-        <div className="flex items-center justify-between p-4 rounded-xl border border-slate-200 dark:border-custom-dark-border bg-slate-50 dark:bg-custom-dark-surface">
+        <div className="flex items-center justify-between p-4 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-[#fafafa] dark:bg-[#0a0a0a]">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 dark:text-slate-300">
-              {formData.isPublic ? <FiGlobe className="w-4 h-4 text-emerald-500" /> : <FiLock className="w-4 h-4 text-slate-400" />}
+            <div className="inline-flex items-center gap-1.5 text-sm font-medium text-black dark:text-white">
+              {formData.isPublic ? <FiGlobe className="w-4 h-4 text-[#16a34a] dark:text-[#4cc38a]" /> : <FiLock className="w-4 h-4 text-zinc-500" />}
               {formData.isPublic ? 'Public snippet' : 'Private snippet'}
             </div>
-            <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <div className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
               {formData.isPublic ? 'Visible to everyone on the platform' : 'Only visible to you'}
             </div>
           </div>
@@ -405,13 +407,11 @@ const SnippetEditor = () => {
             role="switch"
             aria-checked={formData.isPublic}
             onClick={() => setFormData(f => ({ ...f, isPublic: !f.isPublic }))}
-            className={`relative w-11 h-6 rounded-full transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-custom-orangered/40 ${
-              formData.isPublic ? 'gradient-bg' : 'bg-slate-200 dark:bg-slate-700'
+            className={`relative w-11 h-6 rounded-full transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E3BED]/40 dark:focus-visible:ring-[#C6FF34]/40 ${
+              formData.isPublic ? 'bg-[#7E3BED] dark:bg-[#C6FF34]' : 'bg-zinc-200 dark:bg-zinc-700'
             }`}
           >
-            <span className={`absolute top-0.5 w-5 h-5 bg-white rounded-full shadow-sm transition-all duration-200 ${
-              formData.isPublic ? 'left-5' : 'left-0.5'
-            }`} />
+            <span className={`absolute top-0.5 w-5 h-5 ${formData.isPublic ? 'bg-white dark:bg-black left-5' : 'bg-white left-0.5'} rounded-full transition-[left] duration-150`} />
           </button>
         </div>
 
@@ -432,10 +432,10 @@ const SnippetEditor = () => {
           >
             {saving ? (
               <>
-                <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                Saving...
+                <span className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                Saving
               </>
-            ) : (isEdit ? 'Update Snippet' : 'Create Snippet')}
+            ) : (isEdit ? 'Update snippet' : 'Create snippet')}
           </button>
         </div>
       </form>

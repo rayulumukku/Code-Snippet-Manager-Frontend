@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import BrandLogo from '../components/BrandLogo';
 
 const EyeIcon = ({ open }) =>
   open ? (
@@ -76,30 +77,24 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-slate-50 dark:bg-custom-dark-bg py-12 px-4">
-      {/* Background decoration */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-gradient-to-br from-orange-400/20 to-red-500/10 rounded-full blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-gradient-to-tr from-orange-400/10 to-red-500/20 rounded-full blur-3xl" />
-      </div>
-
+    <div className="min-h-screen flex items-center justify-center relative bg-white dark:bg-black py-12 px-4">
       <div className="relative w-full max-w-md animate-fade-in-up">
         {/* Logo */}
         <div className="text-center mb-8">
-          <Link to="/" className="inline-flex items-center gap-2 text-2xl font-bold gradient-text">
-            <img src={`${import.meta.env.BASE_URL}logo.png`} alt="CSM Logo" className="w-10 h-10 rounded-full object-contain shadow-md" />
+          <Link to="/" className="inline-flex items-center gap-2.5 text-xl font-medium tracking-tight text-black dark:text-white">
+            <BrandLogo className="w-8 h-8" />
             Code Snippet Manager
           </Link>
-          <h1 className="mt-6 text-3xl font-bold text-slate-900 dark:text-white">Create account</h1>
-          <p className="mt-2 text-slate-500 dark:text-slate-400 text-sm">Join thousands of developers</p>
+          <h1 className="mt-6 text-2xl sm:text-3xl font-medium tracking-tight text-black dark:text-white">Create account</h1>
+          <p className="mt-1.5 text-zinc-500 dark:text-zinc-400 text-sm">Store, organize, and study your code snippets</p>
         </div>
 
         {/* Card */}
-        <div className="glass-strong rounded-2xl p-8 shadow-xl">
+        <div className="bg-white dark:bg-[#0f0f10] border border-black/[0.08] dark:border-white/[0.1] rounded-2xl p-6 sm:p-8">
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Username */}
             <div>
-              <label htmlFor="username" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              <label htmlFor="username" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
                 Username
               </label>
               <input
@@ -117,7 +112,7 @@ const Register = () => {
 
             {/* Email */}
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              <label htmlFor="email" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
                 Email address
               </label>
               <input
@@ -135,7 +130,7 @@ const Register = () => {
 
             {/* Password */}
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              <label htmlFor="password" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
                 Password
               </label>
               <div className="relative">
@@ -152,7 +147,7 @@ const Register = () => {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-black dark:hover:text-white transition-colors duration-150"
                 >
                   <EyeIcon open={showPassword} />
                 </button>
@@ -164,15 +159,15 @@ const Register = () => {
                     {[1, 2, 3, 4].map(i => (
                       <div
                         key={i}
-                        className={`h-1 flex-1 rounded-full transition-all duration-300 ${
-                          i <= passwordStrength ? strengthColor[passwordStrength] : 'bg-slate-200 dark:bg-slate-700'
+                        className={`h-1 flex-1 rounded-full transition-colors duration-200 ${
+                          i <= passwordStrength ? strengthColor[passwordStrength] : 'bg-zinc-200 dark:bg-zinc-700'
                         }`}
                       />
                     ))}
                   </div>
                   <p className={`text-xs font-medium ${
-                    passwordStrength <= 1 ? 'text-red-500' :
-                    passwordStrength === 2 ? 'text-amber-500' : 'text-emerald-500'
+                    passwordStrength <= 1 ? 'text-[#dc2626] dark:text-[#e5484d]' :
+                    passwordStrength === 2 ? 'text-zinc-600 dark:text-zinc-400' : 'text-[#16a34a] dark:text-[#4cc38a]'
                   }`}>
                     {strengthLabel[passwordStrength]}
                   </p>
@@ -182,7 +177,7 @@ const Register = () => {
 
             {/* Confirm Password */}
             <div>
-              <label htmlFor="confirmPassword" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              <label htmlFor="confirmPassword" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
                 Confirm password
               </label>
               <div className="relative">
@@ -193,7 +188,7 @@ const Register = () => {
                   required
                   className={`input-style pr-11 ${
                     formData.confirmPassword && formData.password !== formData.confirmPassword
-                      ? 'border-red-400 focus:border-red-400 focus:ring-red-400/30'
+                      ? 'border-[#dc2626] focus-visible:border-[#dc2626] focus-visible:ring-[#dc2626]/30'
                       : ''
                   }`}
                   placeholder="Repeat password"
@@ -203,13 +198,13 @@ const Register = () => {
                 <button
                   type="button"
                   onClick={() => setShowConfirm(!showConfirm)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-black dark:hover:text-white transition-colors duration-150"
                 >
                   <EyeIcon open={showConfirm} />
                 </button>
               </div>
               {formData.confirmPassword && formData.password !== formData.confirmPassword && (
-                <p className="mt-1 text-xs text-red-500">Passwords do not match</p>
+                <p className="mt-1 text-xs text-[#dc2626] dark:text-[#e5484d]">Passwords do not match</p>
               )}
             </div>
 
@@ -221,16 +216,16 @@ const Register = () => {
             >
               {loading ? (
                 <>
-                  <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  Creating account...
+                  <span className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                  Creating account
                 </>
               ) : 'Create account'}
             </button>
           </form>
 
           <div className="mt-6 text-center text-sm">
-            <span className="text-slate-500 dark:text-slate-400">Already have an account? </span>
-            <Link to="/login" className="font-semibold text-custom-orangered hover:text-orange-600 transition-colors">
+            <span className="text-zinc-500 dark:text-zinc-400">Already have an account? </span>
+            <Link to="/login" className="font-medium text-[#7E3BED] dark:text-[#C6FF34] hover:underline">
               Sign in
             </Link>
           </div>

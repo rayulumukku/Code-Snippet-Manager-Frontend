@@ -24,7 +24,7 @@ const SearchHighlight = ({ text, query, className = '' }) => {
         isMatch(part) ? (
           <mark
             key={i}
-            className="bg-amber-200/80 dark:bg-amber-900/60 text-amber-900 dark:text-amber-100 font-semibold rounded px-0.5"
+            className="bg-[#C6FF34] text-black font-medium rounded-sm px-0.5"
           >
             {part}
           </mark>
